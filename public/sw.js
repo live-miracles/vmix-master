@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vmix-master-v6';
+const CACHE_NAME = 'vmix-master-v7';
 const CORE_ASSETS = [
     './',
     './index.html',

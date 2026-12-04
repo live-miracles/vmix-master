@@ -335,20 +335,19 @@
           </div>
 
           <div class="custom-functions mt-3">
-            <div class="flex flex-col items-center">
-              <div class="custom-functions-container flex w-full max-w-5xl flex-col gap-3">
-                <div class="rounded-box border border-hairline bg-base-200 p-3">
-                  <h3 class="mb-2 text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Raw Request</h3>
-                  <div class="join w-full">
-                    <input
-                      id="rawRequest"
-                      type="text"
-                      name="rawRequest"
-                      placeholder="e.g. Function=Fade&Duration=1000&Input=5"
-                      class="url-param input input-xs join-item flex-1" />
-                    <button id="execute-btn" class="btn btn-soft btn-accent btn-xs join-item">Send</button>
-                  </div>
-                </div>
+            <div class="fn-panel mx-auto w-full max-w-5xl">
+              <div id="fn-mount"></div>
+              <div class="fn-raw">
+                <label for="rawRequest" class="fn-raw-label">Raw request</label>
+                <input
+                  id="rawRequest"
+                  type="text"
+                  name="rawRequest"
+                  placeholder="Function=Fade&Duration=1000&Input=5"
+                  spellcheck="false"
+                  autocomplete="off"
+                  class="url-param fn-raw-input" />
+                <button id="execute-btn" class="btn btn-soft btn-accent btn-xs">Send</button>
               </div>
             </div>
           </div>
