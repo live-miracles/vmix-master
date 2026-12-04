@@ -273,7 +273,14 @@ function getMasterInfo() {
     const master = getMaster();
     const info = getVmixInfo(master)?.value;
     if (info === undefined || info === null) {
-        showError('Internal Error', "Couldn't fetch vMix status for box " + master);
+        const masterBox = getBox(master);
+        if (masterBox !== null && getBoxHost(masterBox).trim() === '') {
+            showNotice(
+                `${getBoxName(masterBox) || getDefaultBoxName(master!)} has no address. Type it in the box first.`,
+            );
+        } else {
+            showError('Internal Error', "Couldn't fetch vMix status for box " + master);
+        }
         return null;
     }
     return info;

@@ -218,9 +218,28 @@ function masterSlaveExecute(command: string): void {
     const targets = getGroupTargetNumbers();
     targets.unshift(master);
     const nums = removeDuplicates(targets).filter((num) => getBox(num) !== null);
-    nums.map((num) => getBoxHost(getBox(num)!)).forEach((host) =>
-        execute(getApiUrl(host, command)),
-    );
+    const problems: string[] = [];
+    nums.forEach((num) => {
+        const box = getBox(num)!;
+        const host = getBoxHost(box);
+        const name = getBoxName(box) || getDefaultBoxName(num);
+        // A box without a usable address cannot be sent to. Say so instead of failing silently.
+        if (host.trim() === '') {
+            problems.push(`${name} has no address. Type it in the box first.`);
+            return;
+        }
+        let url: string;
+        try {
+            url = getApiUrl(host, command);
+        } catch {
+            problems.push(`${name}: "${host}" is not a valid address.`);
+            return;
+        }
+        execute(url);
+    });
+    if (problems.length > 0) {
+        showNotice(problems.join(' '));
+    }
     refreshSoon(nums);
 }
 
