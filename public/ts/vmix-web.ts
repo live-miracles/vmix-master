@@ -9,7 +9,7 @@ function prerenderVmixWeb() {
     AUDIO_BUSES.forEach(
         (bus) =>
             (busHTML += `
-      <div id="mixer-${bus}" class="relative hidden rounded border border-hairline-strong bg-base-200 pr-3 shadow-sm">
+      <div id="mixer-${bus}" class="relative hidden tile rounded-md border border-hairline bg-base-100 pr-3">
         <canvas class="volume-canvas absolute right-0 top-0 h-full w-2.5" width="100" height="100"></canvas>
         <div class="mixer-header btn flex h-fit min-h-0 w-full justify-start gap-0 rounded-none p-0">
           <span class="badge badge-neutral mx-1 my-1 w-6">${bus}</span>
@@ -31,7 +31,7 @@ function prerenderVmixWeb() {
 
     for (let i = 1; i <= INPUTS_SIZE; i++) {
         inputsHTML += `
-          <div id="input-${i}" class="relative hidden rounded border border-hairline-strong bg-base-200 pr-3 shadow-sm">
+          <div id="input-${i}" class="relative hidden tile rounded-md border border-hairline bg-base-100 pr-3">
             <canvas class="volume-canvas absolute right-0 top-0 w-2.5 h-full" width="100" height="100"></canvas>
             <button class="preview-btn btn w-full whitespace-nowrap overflow-hidden flex h-fit min-h-0 justify-start p-0 gap-0 rounded-none" onclick="previewInput(${i})">
               <span class="badge badge-neutral mx-1 my-1 w-6">${i}</span>

@@ -2,9 +2,10 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Design: Linear (awesome-design-md/linear.app) with a Hokusai accent.
- * Near-black canvas, hairline borders and one lavender accent, with Hokusai's seigaiha waves
- * as the page background.
+ * Design: the colors of the vMix desktop app, so people who run vMix feel at home. The palette
+ * is sampled from a vMix 29 screenshot: slate-navy canvas, near-black toolbars and panels, grey
+ * buttons, blue input headers, green for Program and orange for Preview. Spacing and type follow
+ * Linear (awesome-design-md/linear.app).
  *
  * The component classes below (btn, input, range, badge, modal, ...) keep the names the
  * markup already uses, so the scripts did not have to change when DaisyUI was removed.
@@ -41,32 +42,43 @@
         'Yu Gothic UI', 'Noto Sans JP', sans-serif;
     --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 
-    --color-base-100: #010102; /* canvas */
-    --color-base-200: #0f1011; /* surface 1 */
-    --color-base-300: #18191a; /* surface 3 */
-    --color-base-content: #f7f8f8;
-    --color-hairline: #23252a;
-    --color-hairline-strong: #34343a;
-    --color-field-border: #62666d; /* 3:1 against the panels, for form controls */
+    --color-base-100: #1e2328; /* canvas, vMix's workspace grey */
+    --color-base-200: #2a3139; /* panels, between the canvas and vMix's #333b44 tile controls */
+    --color-base-300: #333b44; /* code, drag ghost */
+    --color-chrome: #0a0f14; /* top bar, vMix's near-black toolbar */
+    --color-base-content: #e9edf1;
+    --color-hairline: #2c333b;
+    --color-hairline-strong: #46525e;
+    --color-field-border: #7d8996; /* 3:1 against the panels and the canvas, for form controls */
 
-    --color-primary: #5e6ad2; /* Linear lavender */
+    /* vMix lights a toggle green, so primary is green: active buttons, Program, switches. */
+    --color-primary: #19821a;
     --color-primary-content: #ffffff;
-    --color-accent: #828fff;
-    --color-accent-content: #010102;
-    --color-secondary: #5aa0c8; /* Hokusai wave blue */
-    --color-secondary-content: #010102;
-    --color-neutral: #1d1e21;
-    --color-neutral-content: #d0d6e0;
-    --color-info: #5aa0c8;
-    --color-info-content: #010102;
-    --color-success: #27a644;
-    --color-success-content: #010102;
-    --color-warning: #e5a54b;
-    --color-warning-content: #010102;
-    --color-error: #e5534b;
-    --color-error-content: #010102;
+    /* vMix blue, for actions, links and focus. */
+    --color-accent: #0b81e1;
+    --color-accent-content: #ffffff;
+    --color-secondary: #c07ac8; /* vMix's purple input tag, lightened to read as text */
+    --color-secondary-content: #0a0f14;
+    --color-neutral: #404b56; /* vMix's grey button */
+    --color-neutral-content: #c9d1d9;
+    --color-info: #4aa8f0;
+    --color-info-content: #0a0f14;
+    --color-success: #3fb950;
+    --color-success-content: #0a0f14;
+    --color-warning: #ff8b00; /* vMix Preview orange */
+    --color-warning-content: #0a0f14;
+    --color-error: #f0594a;
+    --color-error-content: #0a0f14;
 
-    --radius-box: 0.75rem;
+    --color-header: #1a3c75; /* vMix input header blue */
+    --color-header-content: #f2f5f8;
+    --color-program-deep: #006400; /* vMix Program header green */
+    --color-program-edge: #185018; /* vMix Program tile outline */
+
+    --radius-box: 8px;
+    --radius-xs: 3px;
+    --radius-md: 5px;
+    --radius-lg: 6px;
 }
 
 @layer base {
@@ -86,11 +98,11 @@
     }
 
     ::selection {
-        background: color-mix(in oklab, var(--color-primary) 55%, transparent);
+        background: color-mix(in oklab, var(--color-accent) 55%, transparent);
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-accent);
+        outline: 2px solid var(--color-info);
         outline-offset: 1px;
     }
 
@@ -158,7 +170,7 @@
         font-weight: 500;
         line-height: 1;
         white-space: nowrap;
-        border-radius: 0.5rem;
+        border-radius: 6px;
         border: 1px solid var(--btn-bd);
         background: var(--btn-bg);
         color: var(--btn-fg);
@@ -188,14 +200,14 @@
         min-height: 2rem;
         padding: 0 0.75rem;
         font-size: 0.8125rem;
-        border-radius: 0.4375rem;
+        border-radius: 6px;
     }
     .btn-xs {
         height: 1.5rem;
         min-height: 1.5rem;
         padding: 0 0.5rem;
         font-size: 0.75rem;
-        border-radius: 0.375rem;
+        border-radius: 5px;
     }
     .btn-square {
         width: 2.5rem;
@@ -276,9 +288,9 @@
         padding: 0 0.75rem;
         font-size: 0.875rem;
         color: var(--color-base-content);
-        background: var(--color-base-200);
+        background: var(--color-base-100);
         border: 1px solid var(--color-field-border);
-        border-radius: 0.5rem;
+        border-radius: 6px;
         transition:
             border-color 0.15s,
             box-shadow 0.15s;
@@ -302,7 +314,7 @@
         height: 1.5rem;
         padding: 0 0.5rem;
         font-size: 0.75rem;
-        border-radius: 0.375rem;
+        border-radius: 5px;
     }
 
     .join {
@@ -316,12 +328,12 @@
         margin-inline-start: -1px;
     }
     .join > .join-item:first-child {
-        border-start-start-radius: 0.375rem;
-        border-end-start-radius: 0.375rem;
+        border-start-start-radius: 6px;
+        border-end-start-radius: 6px;
     }
     .join > .join-item:last-child {
-        border-start-end-radius: 0.375rem;
-        border-end-end-radius: 0.375rem;
+        border-start-end-radius: 6px;
+        border-end-end-radius: 6px;
     }
     .join > .join-item:focus {
         position: relative;
@@ -395,7 +407,7 @@
         font-size: 0.75rem;
         line-height: 1;
         white-space: nowrap;
-        border-radius: 0.375rem;
+        border-radius: 5px;
         border: 1px solid transparent;
         --badge-c: var(--color-neutral-content);
         background: var(--color-neutral);
@@ -459,7 +471,7 @@
         padding: 0 0.625rem;
         font-size: 0.8125rem;
         font-weight: 500;
-        border-radius: 0.4375rem;
+        border-radius: 6px;
         border: 1px solid var(--color-hairline-strong);
         background: var(--color-neutral);
         cursor: pointer;
@@ -497,7 +509,7 @@
         margin: 0;
         list-style: none;
         border: 1px solid var(--color-hairline-strong);
-        border-radius: 0.625rem;
+        border-radius: 8px;
         box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
         animation: rise 0.15s ease-out;
     }
@@ -505,7 +517,7 @@
         display: block;
         padding: 0.4rem 0.625rem;
         font-size: 0.8125rem;
-        border-radius: 0.375rem;
+        border-radius: 5px;
         color: var(--color-neutral-content);
         transition:
             background-color 0.15s,
@@ -536,7 +548,7 @@
         place-items: center;
     }
     .modal::backdrop {
-        background: rgb(1 1 2 / 0.72);
+        background: rgb(10 15 20 / 0.72);
         backdrop-filter: blur(6px);
     }
     .modal-backdrop {
@@ -557,7 +569,7 @@
         overflow-y: auto;
         background: var(--color-base-200);
         border: 1px solid var(--color-hairline-strong);
-        border-radius: 1rem;
+        border-radius: 12px;
         box-shadow: 0 24px 64px rgb(0 0 0 / 0.65);
         animation: rise 0.2s ease-out;
     }
@@ -587,7 +599,7 @@
         padding: 0.5rem 0.875rem;
         background: var(--color-base-200);
         border: 1px solid var(--color-hairline-strong);
-        border-radius: 0.625rem;
+        border-radius: 8px;
         box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
         animation: rise 0.2s ease-out;
     }
@@ -598,7 +610,7 @@
         align-items: stretch;
         overflow: hidden;
         border: 1px solid var(--color-hairline-strong);
-        border-radius: 0.375rem;
+        border-radius: 5px;
         background: var(--color-neutral);
     }
     .seg > * {
@@ -727,29 +739,90 @@
     animation: fadeInRight 1s ease-out;
 }
 
-/* Tally state of an input tile: program (indigo) and preview (amber). */
+/* Input and bus tiles, as in vMix: a flat colored title bar over a canvas-grey body of small cells
+   split by hairlines. The bar is blue, green for program and orange for preview. */
+.mixer-header,
+.preview-btn {
+    --btn-bg: var(--color-header);
+    --btn-bd: transparent;
+    --btn-fg: var(--color-header-content);
+    /* Flush with the tile edge, over its 1px border, so the bar and the number cell reach the
+       outline instead of sitting inside it. */
+    width: calc(100% + 2px);
+    margin: -1px -1px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+/* Tiles with audio keep a strip on the right for the meter. The bar runs over it and the meter
+   starts below the bar. */
+.tile.pr-3 > .preview-btn,
+.tile.pr-3 > .mixer-header {
+    width: calc(100% + 2px + 0.75rem);
+}
+.tile > .volume-canvas {
+    top: 1.34rem;
+    height: calc(100% - 1.34rem);
+}
+/* The number sits in its own darker cell with a divider before the title, as in vMix. The
+   scripts still switch its badge classes with the tally state, so the look is reset here. */
+.mixer-header .badge,
+.preview-btn .badge {
+    align-self: stretch;
+    width: 2rem;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 0;
+    background: rgb(0 0 0 / 0.32);
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
+}
+.preview-btn .badge + span,
+.mixer-header .badge + span {
+    padding: 0.2rem 0 0.2rem 0.5rem;
+    line-height: 1.25;
+}
+.tally-preview > .preview-btn .badge {
+    border-right-color: rgb(0 0 0 / 0.3);
+    background: rgb(0 0 0 / 0.12);
+}
+.tile {
+    overflow: hidden;
+}
+.tile .seg {
+    border-color: var(--color-hairline);
+    background: var(--color-base-100);
+}
+.tile .seg > :not(.hidden) ~ :not(.hidden) {
+    border-left-color: var(--color-hairline);
+}
+.tile .btn-neutral {
+    --btn-bg: var(--color-base-200);
+    --btn-bd: var(--color-hairline);
+}
+
 .tally-program {
-    border-color: var(--color-primary);
-    box-shadow:
-        0 0 0 1px var(--color-primary),
-        0 0 16px -4px color-mix(in oklab, var(--color-primary) 60%, transparent);
+    border-color: var(--color-program-edge);
 }
 .tally-preview {
     border-color: var(--color-warning);
-    box-shadow: 0 0 0 1px var(--color-warning);
 }
 .tally-live {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 1px var(--color-primary);
+    border-color: var(--color-program-edge);
 }
-.tally-live > .mixer-header {
-    background: color-mix(in oklab, var(--color-primary) 24%, var(--color-base-200));
-}
+.tally-live > .mixer-header,
 .tally-program > .preview-btn {
-    background: color-mix(in oklab, var(--color-primary) 24%, var(--color-base-200));
+    --btn-bg: var(--color-program-deep);
 }
 .tally-preview > .preview-btn {
-    background: color-mix(in oklab, var(--color-warning) 20%, var(--color-base-200));
+    --btn-bg: var(--color-warning);
+    --btn-fg: var(--color-warning-content);
 }
 
 /* Muted inputs and buses fade, except the mute button so they can be turned back on. */
@@ -763,28 +836,8 @@
     opacity: 0.6;
 }
 
-/* ---------- Hokusai motifs ---------- */
-
-/* Seigaiha, the overlapping-wave pattern of Hokusai's sea, as in live-gallery: one fixed layer
-   that rises from the bottom of the window behind the page and fades out toward the top. */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background-image: url('./patterns/seigaiha.svg');
-    background-size: 64px 32px;
-    mask-image: linear-gradient(to top, #000, rgb(0 0 0 / 0.35) 45%, transparent 85%);
-    pointer-events: none;
-}
-
-/* Positioned without a z-index so the page paints above the waves. */
-main {
-    position: relative;
-}
-
 .app-header {
-    background-color: var(--color-base-200);
+    background-color: var(--color-chrome);
 }
 
 /* Touch screens: the dense 20px and 24px controls grow to a 28px minimum. */
