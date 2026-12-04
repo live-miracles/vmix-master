@@ -6,7 +6,7 @@
     <title>vMix Master</title>
     <link rel="icon" type="image/png" href="./logo.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="theme-color" content="#010102" />
+    <meta name="theme-color" content="#0a0f14" />
     <link rel="stylesheet" href="./output.css" />
     <script src="./Sortable.min.js" defer></script>
     <script src="./js/tools.js" defer></script>
@@ -289,7 +289,7 @@
                 <div class="flex min-w-0 flex-col gap-1">
                   <div
                     id="active-title"
-                    class="wrap flex min-h-14 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-lg font-semibold text-primary-content"></div>
+                    class="wrap flex min-h-14 flex-1 items-center justify-center rounded-lg bg-program-deep px-3 py-2 text-center text-lg font-semibold text-header-content"></div>
                   <div
                     id="active-progress"
                     class="flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-base-200 px-2 text-center text-xl font-semibold tabular-nums"
@@ -321,7 +321,7 @@
               </div>
 
               <h3 class="mt-6 mb-2 text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Audio buses</h3>
-              <div id="vmix-buses" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2"></div>
+              <div id="vmix-buses" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-1"></div>
 
               <div class="mt-6 mb-2 flex items-center justify-between gap-3">
                 <h3 class="text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Inputs</h3>
@@ -330,25 +330,24 @@
                   Active only
                 </label>
               </div>
-              <div id="vmix-inputs" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-2"></div>
+              <div id="vmix-inputs" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-1"></div>
             </div>
           </div>
 
           <div class="custom-functions mt-3">
-            <div class="flex flex-col items-center">
-              <div class="custom-functions-container flex w-full max-w-5xl flex-col gap-3">
-                <div class="rounded-box border border-hairline bg-base-200 p-3">
-                  <h3 class="mb-2 text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Raw Request</h3>
-                  <div class="join w-full">
-                    <input
-                      id="rawRequest"
-                      type="text"
-                      name="rawRequest"
-                      placeholder="e.g. Function=Fade&Duration=1000&Input=5"
-                      class="url-param input input-xs join-item flex-1" />
-                    <button id="execute-btn" class="btn btn-soft btn-accent btn-xs join-item">Send</button>
-                  </div>
-                </div>
+            <div class="fn-panel mx-auto w-full max-w-5xl">
+              <div id="fn-mount"></div>
+              <div class="fn-raw">
+                <label for="rawRequest" class="fn-raw-label">Raw request</label>
+                <input
+                  id="rawRequest"
+                  type="text"
+                  name="rawRequest"
+                  placeholder="Function=Fade&Duration=1000&Input=5"
+                  spellcheck="false"
+                  autocomplete="off"
+                  class="url-param fn-raw-input" />
+                <button id="execute-btn" class="btn btn-soft btn-accent btn-xs">Send</button>
               </div>
             </div>
           </div>

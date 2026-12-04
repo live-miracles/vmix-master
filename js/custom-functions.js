@@ -85,7 +85,13 @@ function renderCustomFunctions() {
         max: options.max,
         step: options.step,
     });
-    const number = (label, placeholder, min, max, step) => arg('Value', label, placeholder, { type: 'number', width: 'w-16', min, max, step });
+    const number = (label, placeholder, min, max, step) => arg('Value', label, placeholder, {
+        type: 'number',
+        width: placeholder.length > 5 ? 'w-20' : 'w-16',
+        min,
+        max,
+        step,
+    });
     const bus = arg('Value', 'Bus', 'A-G', { width: 'w-14' });
     const speed = number('Speed', '0-1', '0', '1', '0.1');
     const time = arg('Value', 'hh:mm:ss', '00:05:00', { width: 'w-24' });
@@ -180,7 +186,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Overlays',
-            collapsed: true,
             buttons: [
                 { func: 'OverlayInputAllOff', inputs: none },
                 ...[1, 2, 3, 4].map((n) => ({ func: `OverlayInput${n}Off`, inputs: none })),
@@ -192,7 +197,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Playback',
-            collapsed: true,
             buttons: [
                 { func: 'SetPosition', inputs: [min, sec, input] },
                 { func: 'Play', inputs: [input] },
@@ -211,7 +215,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Countdowns',
-            collapsed: true,
             buttons: [
                 { func: 'StartCountdown', inputs: [input] },
                 { func: 'StopCountdown', inputs: [input] },
@@ -224,7 +227,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Titles',
-            collapsed: true,
             buttons: [
                 { func: 'NextTitlePreset', inputs: [input] },
                 { func: 'PreviousTitlePreset', inputs: [input] },
@@ -237,7 +239,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Layers & Picture',
-            collapsed: true,
             buttons: [
                 { func: 'LayerOn', inputs: [number('Layer', '1', '1'), input] },
                 { func: 'LayerOff', inputs: [number('Layer', '1', '1'), input] },
@@ -248,7 +249,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'PTZ',
-            collapsed: true,
             buttons: [
                 { func: 'PTZHome', inputs: [input] },
                 { func: 'PTZMoveStop', inputs: [input] },
@@ -259,7 +259,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'PlayLists',
-            collapsed: true,
             buttons: [
                 { func: 'StartPlayList', inputs: none },
                 { func: 'StopPlayList', inputs: none },
@@ -270,7 +269,6 @@ function renderCustomFunctions() {
         },
         {
             title: 'Scripts',
-            collapsed: true,
             buttons: [
                 { func: 'ScriptStopAll', inputs: none },
                 { func: 'ScriptStart', inputs: [scriptName] },
@@ -278,14 +276,15 @@ function renderCustomFunctions() {
             ],
         },
     ];
-    const buttonColor = (func) => {
+    // How a function changes things, shown as the color of its Run button.
+    const kindOf = (func) => {
         if (/StartStop/.test(func))
-            return 'btn-accent'; // toggles
+            return 'toggle';
         if (/Start|On$/.test(func))
-            return 'btn-success';
+            return 'on';
         if (/Stop|Off$/.test(func))
-            return 'btn-error';
-        return 'btn-accent';
+            return 'off';
+        return 'plain';
     };
     // "BusAAudioOn" -> "Bus A Audio On"
     const humanize = (func) => func.replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').replace(/([a-z0-9])([A-Z])/g, '$1 $2');
@@ -300,101 +299,145 @@ function renderCustomFunctions() {
         output: 'Output',
         'script-name': 'Script',
     };
-    const renderField = (input) => `
-              <label class="flex flex-col gap-0.5">
-                <span class="text-[11px] font-medium tracking-wide text-neutral-content/60 uppercase">${input.label ?? fieldLabels[input.name] ?? input.name}</span>
-                <input
-                  type="${input.type}"
-                  placeholder="${input.placeholder}"
-                  name="${input.name}"
-                  class="${input.name}-param input input-xs ${input.width}"
-                  ${input.key ? `data-key="${input.key}"` : ''}
-                  value="${input.value}"
-                  min="${input.min ?? ''}"
-                  max="${input.max ?? ''}"
-                  step="${input.step ?? ''}" />
-              </label>`;
-    // Functions without parameters are plain buttons; the rest get a row with labelled fields.
-    const renderQuickButton = (b) => `<button class="function-btn btn btn-soft ${buttonColor(b.func)} btn-sm" data-func="${b.func}" data-search="${searchText(b.func)}">${humanize(b.func)}</button>`;
+    const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>';
+    const searchIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>';
+    // A labelled field: the label sits inside the box, so a row stays one line high.
+    const renderField = (input) => {
+        const label = input.label ?? fieldLabels[input.name] ?? input.name;
+        // A placeholder that repeats the label would only say it twice.
+        const placeholder = input.placeholder === label ? '' : input.placeholder;
+        return `
+                <label class="fn-field">
+                  <span>${label}</span>
+                  <input
+                    type="${input.type}"
+                    placeholder="${placeholder}"
+                    name="${input.name}"
+                    class="${input.name}-param ${input.width}"
+                    ${input.key ? `data-key="${input.key}"` : ''}
+                    value="${input.value}"
+                    min="${input.min ?? ''}"
+                    max="${input.max ?? ''}"
+                    step="${input.step ?? ''}" />
+                </label>`;
+    };
+    // Every function is one row: its name, its fields and a Run button.
     const renderRow = (b) => `
-            <div data-search="${searchText(b.func)}" class="flex flex-wrap items-end justify-between gap-x-3 gap-y-2 rounded-lg border border-hairline bg-base-100/50 px-3 py-2">
-              <span class="min-w-0 self-center text-sm font-medium">${humanize(b.func)}</span>
-              <div class="flex flex-wrap items-end justify-end gap-2">${b.inputs.map(renderField).join('')}
-                <button class="function-btn btn btn-soft ${buttonColor(b.func)} btn-xs" data-func="${b.func}">Run</button>
+            <div class="fn-row${b.inputs.length === 0 ? ' fn-row-plain' : ''}" data-kind="${kindOf(b.func)}" data-search="${searchText(b.func)}">
+              <span class="fn-name" title="${b.func}">${humanize(b.func)}</span>
+              <div class="fn-fields">${b.inputs.map(renderField).join('')}
+                <button class="function-btn fn-run" data-func="${b.func}" aria-label="Run ${humanize(b.func)}" title="Run ${humanize(b.func)}">${playIcon}</button>
               </div>
             </div>`;
-    // Open or closed groups are remembered on this device; the defaults apply until one is toggled.
-    const GROUPS_KEY = 'vmix-master-function-groups';
-    let savedGroups = {};
+    const renderSection = (g) => `
+          <section class="fn-section" data-group="${g.title}">
+            <h4 class="fn-heading">${g.title}<span>${g.buttons.length}</span></h4>
+            <div class="fn-list">${g.buttons.map(renderRow).join('')}</div>
+          </section>`;
+    const ALL = 'All';
+    const total = groups.reduce((sum, g) => sum + g.buttons.length, 0);
+    const tabs = [
+        { title: ALL, count: total },
+        ...groups.map((g) => ({ title: g.title, count: g.buttons.length })),
+    ];
+    // The selected category is remembered on this device.
+    const TAB_KEY = 'vmix-master-function-tab';
+    let activeTab = groups[0].title;
     try {
-        savedGroups = JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '{}');
+        const saved = localStorage.getItem(TAB_KEY);
+        if (saved && tabs.some((t) => t.title === saved))
+            activeTab = saved;
     }
     catch {
-        // Unreadable storage: fall back to the defaults.
+        // Unreadable storage: start on the first category.
     }
-    const isOpen = (g) => savedGroups[g.title] ?? !g.collapsed;
-    const renderGroup = (g) => {
-        const quick = g.buttons.filter((b) => b.inputs.length === 0);
-        const rows = g.buttons.filter((b) => b.inputs.length > 0);
-        return `
-          <details class="fn-group rounded-box border border-hairline bg-base-200" data-group="${g.title}" ${isOpen(g) ? 'open' : ''}>
-            <summary>${g.title}<span class="ml-auto text-[11px] font-normal tracking-normal text-neutral-content/60 normal-case">${g.buttons.length}</span></summary>
-            <div class="flex flex-col gap-3 px-3 pb-3">
-              ${quick.length ? `<div class="flex flex-wrap gap-2">${quick.map(renderQuickButton).join('')}</div>` : ''}
-              ${rows.length ? `<div class="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] gap-2">${rows.map(renderRow).join('')}</div>` : ''}
+    const toolbar = `
+          <div class="fn-toolbar">
+            <div class="fn-search">
+              ${searchIcon}
+              <input
+                id="function-filter"
+                type="search"
+                placeholder="Search ${total} functions, e.g. volume or bus"
+                aria-label="Search functions"
+                autocomplete="off"
+                spellcheck="false" />
+              <kbd title="Press / to search">/</kbd>
             </div>
-          </details>`;
-    };
-    const filterBox = `
-          <input
-            id="function-filter"
-            type="search"
-            placeholder="Filter functions, e.g. volume or bus"
-            aria-label="Filter functions"
-            class="input input-sm w-full" />
-          <p id="function-filter-empty" class="hidden px-1 text-sm text-neutral-content/70">No function matches.</p>`;
-    const innerHTML = filterBox + groups.map(renderGroup).join('');
-    requireElement('.custom-functions-container').innerHTML += innerHTML;
+            <div class="fn-tabs" role="tablist" aria-label="Function categories">
+              ${tabs.map((t) => `<button type="button" role="tab" class="fn-tab" data-tab="${t.title}">${t.title}<span>${t.count}</span></button>`).join('')}
+            </div>
+          </div>`;
+    requireElementById('fn-mount').innerHTML =
+        toolbar +
+            `<div class="fn-body">${groups.map(renderSection).join('')}
+          <p id="function-filter-empty" class="fn-empty hidden">No function matches.</p></div>`;
     const filter = requireElementById('function-filter');
-    filter.addEventListener('input', () => {
+    const tabButtons = document.querySelectorAll('.fn-tab');
+    const sections = document.querySelectorAll('.fn-section');
+    // Without a search only the selected category shows. A search looks through every category.
+    const update = () => {
         const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const searching = words.length > 0;
+        const stacked = searching || activeTab === ALL;
         let matches = 0;
-        document.querySelectorAll('.fn-group').forEach((group) => {
-            let groupMatches = 0;
-            group.querySelectorAll('[data-search]').forEach((item) => {
+        sections.forEach((section) => {
+            let sectionMatches = 0;
+            section.querySelectorAll('[data-search]').forEach((item) => {
                 const text = item.getAttribute('data-search') ?? '';
                 const show = words.every((word) => text.includes(word));
                 item.classList.toggle('hidden', !show);
                 if (show)
-                    groupMatches++;
+                    sectionMatches++;
             });
-            group.classList.toggle('hidden', groupMatches === 0);
-            // Matches are shown even if their group was collapsed.
-            if (words.length > 0 && groupMatches > 0)
-                group.open = true;
-            matches += groupMatches;
+            const inScope = stacked || section.dataset.group === activeTab;
+            section.classList.toggle('hidden', !inScope || sectionMatches === 0);
+            const heading = section.querySelector('.fn-heading');
+            heading.classList.toggle('hidden', !stacked);
+            heading.querySelector('span').textContent = String(sectionMatches);
+            if (inScope)
+                matches += sectionMatches;
+        });
+        tabButtons.forEach((tab) => {
+            const selected = !searching && tab.dataset.tab === activeTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.classList.toggle('fn-tab-dim', searching);
         });
         requireElementById('function-filter-empty').classList.toggle('hidden', matches > 0);
+    };
+    filter.addEventListener('input', update);
+    filter.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && filter.value !== '') {
+            filter.value = '';
+            update();
+            e.stopPropagation();
+        }
     });
-    document.querySelectorAll('.fn-group').forEach((group) => {
-        group.addEventListener('toggle', () => {
-            // Groups the filter opens or closes are not the user's choice.
-            if (filter.value.trim() !== '')
-                return;
-            const def = groups.find((g) => g.title === group.getAttribute('data-group'));
-            const open = group.open;
-            // The browser also fires toggle for groups rendered open; only real changes are saved.
-            if (!def || open === isOpen(def))
-                return;
-            savedGroups[def.title] = open;
-            try {
-                localStorage.setItem(GROUPS_KEY, JSON.stringify(savedGroups));
-            }
-            catch {
-                // Storage is optional.
-            }
-        });
+    tabButtons.forEach((tab) => tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tab ?? ALL;
+        filter.value = '';
+        try {
+            localStorage.setItem(TAB_KEY, activeTab);
+        }
+        catch {
+            // Storage is optional.
+        }
+        update();
+    }));
+    // "/" jumps to the search, unless the user is typing or a dialog is open.
+    document.addEventListener('keydown', (e) => {
+        const target = e.target;
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey)
+            return;
+        if (target.closest('input, textarea, select, [contenteditable]'))
+            return;
+        if (document.querySelector('dialog[open]'))
+            return;
+        e.preventDefault();
+        filter.focus();
+        filter.select();
     });
+    update();
     const executeBtn = requireElementById('execute-btn');
     executeBtn.onclick = () => customExecution(requireElementById('rawRequest').value);
     document.querySelectorAll('.function-btn').forEach((btn) => {
@@ -437,6 +480,10 @@ function renderCustomFunctions() {
                 }
             });
             customExecution(request);
+            // A short flash confirms the click. The result shows in the logs and on the tiles.
+            btn.classList.remove('fn-ran');
+            void btn.offsetWidth;
+            btn.classList.add('fn-ran');
         };
         // Enter in any field of a row runs that row's function.
         btn.parentElement.querySelectorAll('input').forEach((field) => field.addEventListener('keydown', (e) => {
@@ -444,5 +491,11 @@ function renderCustomFunctions() {
                 btn.click();
         }));
     });
+    // A row without fields runs when clicked anywhere, not only on its small button.
+    document.querySelectorAll('.fn-row-plain').forEach((row) => row.addEventListener('click', (e) => {
+        if (!e.target.closest('button')) {
+            row.querySelector('.function-btn').click();
+        }
+    }));
 }
 //# sourceMappingURL=custom-functions.js.map

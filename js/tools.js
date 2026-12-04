@@ -166,6 +166,22 @@ function show(header, msg, isError = false) {
 function showError(header, msg) {
     show(header, msg, true);
 }
+let noticeTimer;
+// A short message at the bottom of the screen, for a problem the user can fix right away. It is
+// also written to the logs, so it stays readable after it fades.
+function showNotice(message) {
+    showError('Not sent', message);
+    window.clearTimeout(noticeTimer);
+    document.getElementById('notice-toast')?.remove();
+    const toast = document.createElement('div');
+    toast.id = 'notice-toast';
+    toast.className = 'toast z-50';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `<div class="alert border-error/60 text-sm"><span class="notice-message"></span></div>`;
+    requireElement('.notice-message', toast).textContent = message;
+    document.body.appendChild(toast);
+    noticeTimer = window.setTimeout(() => toast.remove(), 6000);
+}
 function showLog(url, status, value, error, time) {
     const message = `[${time}]: ` + (value ? getShortText(value, 300) : 'Error');
     if (status === 200) {
