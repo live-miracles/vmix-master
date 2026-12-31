@@ -179,7 +179,7 @@ function show(header: string, msg: string, isError = false): void {
     const logs = requireElement('.logs');
     logs.innerHTML =
         `
-        <div class="divider mb-1 mt-3 text-secondary">
+        <div class="divider mb-1 mt-3 text-info">
           ${getShortText(header, 80)}
         </div>
         <p ${isError ? 'class="text-error"' : ''}>${new Option(msg).innerHTML}</p>` +
@@ -243,8 +243,9 @@ function getShortText(str: string, len: number): string {
     return str.length > len ? str.slice(0, len / 2) + '...' + str.slice(-len / 2) : str;
 }
 
+// A title that shortens in the middle: the end, such as " - EN.mp4", never shrinks.
 function getResponsiveTitle(str: string): string {
-    let splitIndex = Math.ceil(str.length * 0.5);
+    let splitIndex = Math.max(Math.ceil(str.length * 0.5), str.length - 12);
     while (splitIndex < str.length && !/[a-zA-Z0-9]/.test(str[splitIndex])) {
         splitIndex++;
     }
@@ -252,8 +253,8 @@ function getResponsiveTitle(str: string): string {
     const right = getHtmlAttributeText(str.slice(splitIndex));
     // whitespace-pre keeps a space at the split point, which would otherwise collapse.
     return (
-        `<span class="overflow-hidden whitespace-pre text-ellipsis">${left}</span>` +
-        `<span class="overflow-hidden whitespace-nowrap text-clip" style="direction: rtl">${right}</span>`
+        `<span class="min-w-0 overflow-hidden whitespace-pre text-ellipsis">${left}</span>` +
+        `<span class="shrink-0 whitespace-pre">${right}</span>`
     );
 }
 
@@ -343,12 +344,12 @@ function drawDbMeter(
 
     // Define dB ranges and colors
     const dbRanges = [
-        { min: -100, max: -90, frac: 0.07, colorOn: '#008000', colorOff: '#008080' },
-        { min: -90, max: -36, frac: 0.28, colorOn: '#008000', colorOff: '#008080' },
-        { min: -36, max: -18, frac: 0.25, colorOn: '#00c000', colorOff: '#00c0c0' },
-        { min: -18, max: -6, frac: 0.25, colorOn: '#00ff00', colorOff: '#00ffff' },
-        { min: -6, max: -1, frac: 0.12, colorOn: '#ffff00', colorOff: '#faff74' },
-        { min: -1, max: 0, frac: 0.03, colorOn: '#ff0000', colorOff: '#ff0000' },
+        { min: -100, max: -90, frac: 0.07, colorOn: '#1f7a3d', colorOff: '#3d4854' },
+        { min: -90, max: -36, frac: 0.28, colorOn: '#1f7a3d', colorOff: '#3d4854' },
+        { min: -36, max: -18, frac: 0.25, colorOn: '#2fa653', colorOff: '#52606e' },
+        { min: -18, max: -6, frac: 0.25, colorOn: '#4cd073', colorOff: '#687886' },
+        { min: -6, max: -1, frac: 0.12, colorOn: '#f5c542', colorOff: '#8593a1' },
+        { min: -1, max: 0, frac: 0.03, colorOn: '#ef5350', colorOff: '#a3afbb' },
     ];
 
     let accumulatedHeight = 0; // Track filled height

@@ -112,7 +112,7 @@ function renderVmixInfo(box) {
         }
         else {
             setBoxStatus(box, 'pending', 'Connecting…');
-            infoElem.innerHTML = '<div class="text-xs text-base-content/70">Connecting…</div>';
+            infoElem.innerHTML = '<div class="text-neutral-content">Connecting…</div>';
         }
         return;
     }
@@ -128,18 +128,18 @@ function renderVmixInfo(box) {
     const preview = info.inputs[info.preview];
     metaElem.innerHTML = getVmixInfoHeader(info);
     infoElem.innerHTML = `
-      ${getProgramPreviewLine(active, 'badge-primary', info.inputs)}
+      ${getProgramPreviewLine(active, 'badge-program', info.inputs)}
       ${getProgramPreviewLine(preview, 'badge-warning', info.inputs)}`;
 }
 function getVmixInfoHeader(info) {
     const preset = info.preset
-        ? `<span class="text-base-content/50">·</span>
-           <span class="min-w-0 truncate text-base-content/70">${getHtmlAttributeText(info.preset)}</span>`
+        ? `<span class="text-base-content/40">/</span>
+           <span class="min-w-0 truncate text-neutral-content">${getHtmlAttributeText(info.preset)}</span>`
         : '';
     return `${preset}<span class="ml-auto flex shrink-0 items-center gap-1">${getVmixStatusBadges(info)}</span>`;
 }
 function getVmixStatusBadges(info) {
-    const badgeClass = 'badge badge-error badge-outline h-3.5 min-h-0 rounded-xs px-1 text-[10px] leading-none';
+    const badgeClass = 'badge badge-error badge-outline badge-xs';
     return [
         info.recording ? `<span class="${badgeClass}">REC</span>` : '',
         info.external ? `<span class="${badgeClass}">EXT</span>` : '',
@@ -149,16 +149,20 @@ function getVmixStatusBadges(info) {
 }
 function getProgramPreviewLine(input, badgeClass, inputs) {
     return `
-      <div class="flex min-w-0 items-center gap-1">
-        <span class="badge ${badgeClass} h-4 w-6 py-0">${input.number}</span>
-        ${input.duration !== '0' ? `<div class="inline-block min-w-[77px] text-center text-xs">${getShortInputProgress(input)}</div>` : ''}
+      <div class="flex min-w-0 items-center gap-2">
+        <span class="badge ${badgeClass}">${input.number}</span>
         <span class="inline-flex min-w-0 flex-1 overflow-hidden whitespace-nowrap" title="${getHtmlAttributeText(getInputTitleTip(input, inputs))}">${getResponsiveTitle(input.title)}</span>
+        ${input.duration !== '0' ? `<span class="shrink-0 text-xs text-neutral-content tabular-nums" title="Duration | Remaining">${getShortInputProgress(input)}</span>` : ''}
       </div>`;
 }
 function getBusName(bus, capital = false) {
     const name = bus === 'M' ? 'master' : `bus${bus}`;
     console.assert(name !== undefined, bus);
     return capital ? name.charAt(0).toUpperCase() + name.slice(1) : name;
+}
+// "Master", "Bus A": the name shown on a bus tile.
+function getBusLabel(bus) {
+    return bus === 'M' ? 'Master' : `Bus ${bus}`;
 }
 function getShortInputProgress(input) {
     if (input.duration === '0')

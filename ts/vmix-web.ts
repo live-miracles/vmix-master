@@ -9,60 +9,60 @@ function prerenderVmixWeb() {
     AUDIO_BUSES.forEach(
         (bus) =>
             (busHTML += `
-      <div id="mixer-${bus}" class="relative hidden tile rounded-md border border-hairline bg-base-100 pr-3">
-        <canvas class="volume-canvas absolute right-0 top-0 h-full w-2.5" width="100" height="100"></canvas>
-        <div class="mixer-header btn flex h-fit min-h-0 w-full justify-start gap-0 rounded-none p-0">
-          <span class="badge badge-neutral mx-1 my-1 w-6">${bus}</span>
-          <span class="whitespace-nowrap">${getBusName(bus, true)}</span>
+      <div id="mixer-${bus}" class="tile has-audio hidden">
+        <canvas class="volume-canvas" width="100" height="100"></canvas>
+        <div class="tile-head mixer-header">
+          <span class="tile-num">${bus}</span>
+          <span class="tile-title">${getBusLabel(bus)}</span>
         </div>
-        <div class="ctl-row m-1 flex min-h-5 flex-wrap items-center gap-1">
+        <div class="tile-row ctl-row">
           <div class="seg">
-            <button class="bus-volume-minus btn btn-neutral h-5 min-h-0 w-5.5 p-0 text-xs font-semibold" onclick="adjustBusVolume('${bus}', -3)">-</button>
-            <span class="volume-value badge h-5 w-12 px-0 text-xs font-semibold"></span>
-            <button class="bus-volume-plus btn btn-neutral h-5 min-h-0 w-5.5 p-0 text-xs font-semibold" onclick="adjustBusVolume('${bus}', 3)">+</button>
+            <button class="bus-volume-minus cell" onclick="adjustBusVolume('${bus}', -3)" aria-label="Volume down" title="Volume down">−</button>
+            <span class="volume-value cell-value"></span>
+            <button class="bus-volume-plus cell" onclick="adjustBusVolume('${bus}', 3)" aria-label="Volume up" title="Volume up">+</button>
           </div>
-          <button class="mute-btn btn btn-neutral h-5 min-h-0 w-6 rounded-xs p-0" onclick="toggleBusAudio('${bus}')" aria-label="Toggle bus audio" title="Toggle bus audio">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <button class="mute-btn cell cell-solo" onclick="toggleBusAudio('${bus}')" aria-label="Toggle bus audio" title="Toggle bus audio">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
           </button>
-          ${bus === 'M' ? '' : `<button class="bus-M btn btn-neutral btn-sm h-5 min-h-0 w-5.5 rounded-xs p-0 text-xs" onclick="toggleSendToMaster('${bus}')" title="Send to Master">M</button>`}
+          ${bus === 'M' ? '' : `<button class="bus-M cell cell-solo" onclick="toggleSendToMaster('${bus}')" title="Send to Master">M</button>`}
         </div>
       </div>`),
     );
 
     for (let i = 1; i <= INPUTS_SIZE; i++) {
         inputsHTML += `
-          <div id="input-${i}" class="relative hidden tile rounded-md border border-hairline bg-base-100 pr-3">
-            <canvas class="volume-canvas absolute right-0 top-0 w-2.5 h-full" width="100" height="100"></canvas>
-            <button class="preview-btn btn w-full whitespace-nowrap overflow-hidden flex h-fit min-h-0 justify-start p-0 gap-0 rounded-none" onclick="previewInput(${i})">
-              <span class="badge badge-neutral mx-1 my-1 w-6">${i}</span>
-              <span class="input-title whitespace-nowrap overflow-hidden inline-flex flex-1"></span>
+          <div id="input-${i}" class="tile has-audio hidden">
+            <canvas class="volume-canvas" width="100" height="100"></canvas>
+            <button class="tile-head preview-btn" onclick="previewInput(${i})">
+              <span class="tile-num">${i}</span>
+              <span class="input-title tile-title"></span>
             </button>
-            <div class="mx-1 mb-1 mt-0 flex flex-wrap items-center gap-1">
+            <div class="tile-row">
               <div class="seg">
                 ${[1, 2, 3, 4, 5, 6]
                     .map(
                         (n) =>
-                            `<button class="overlay${n}-btn btn btn-ghost h-5 w-5.5 min-h-0 p-0 text-base-content/50" onclick="overlayInput(${i}, ${n})" title="Overlay ${n}" aria-label="Overlay ${n}">${n}</button>`,
+                            `<button class="overlay${n}-btn cell cell-overlay" onclick="overlayInput(${i}, ${n})" title="Overlay ${n}" aria-label="Overlay ${n}">${n}</button>`,
                     )
                     .join('')}
               </div>
-              <button class="loop-btn btn btn-neutral h-5 w-6 min-h-0 p-0 rounded-xs" onclick="loopInput(${i})" aria-label="Toggle loop" title="Toggle loop">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              <button class="loop-btn cell cell-solo" onclick="loopInput(${i})" aria-label="Toggle loop" title="Toggle loop">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
               </button>
             </div>
-            <div class="input-audio-row ctl-row m-1 mt-0 flex min-h-5 flex-wrap items-center gap-1">
+            <div class="input-audio-row tile-row ctl-row">
               <div class="seg">
-                <button class="input-volume-minus btn btn-neutral h-5 w-5.5 min-h-0 p-0 text-xs font-semibold" onclick="adjustInputAudio(${i}, -1)">-</button>
-                <span class="input-audio-value badge h-5 w-12 px-0 text-xs font-semibold"></span>
-                <button class="input-volume-plus btn btn-neutral h-5 w-5.5 min-h-0 p-0 text-xs font-semibold" onclick="adjustInputAudio(${i}, 1)">+</button>
+                <button class="input-volume-minus cell" onclick="adjustInputAudio(${i}, -1)" aria-label="Volume down" title="Volume down">−</button>
+                <span class="input-audio-value cell-value"></span>
+                <button class="input-volume-plus cell" onclick="adjustInputAudio(${i}, 1)" aria-label="Volume up" title="Volume up">+</button>
               </div>
-              <button class="audio-btn btn btn-neutral h-5 w-6 min-h-0 p-0 rounded-xs" onclick="muteInput(${i})" aria-label="Toggle audio" title="Toggle audio">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <button class="audio-btn cell cell-solo" onclick="muteInput(${i})" aria-label="Toggle audio" title="Toggle audio">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
               </button>
               <div class="seg">
                 ${AUDIO_BUSES.map(
                     (bus) =>
-                        `<button class="bus-${bus} audio-bus-btn btn btn-neutral btn-sm h-5 min-h-0 w-5.5 p-0 text-xs" onclick="toggleAudioBus(${i}, '${bus}')" title="Send to bus ${bus}">${bus}</button>`,
+                        `<button class="bus-${bus} audio-bus-btn cell" onclick="toggleAudioBus(${i}, '${bus}')" title="Send to bus ${bus}">${bus}</button>`,
                 ).join('')}
               </div>
             </div>
@@ -93,6 +93,12 @@ function renderScreenControls(screen: 'preview' | 'active', input: VmixInput): v
         slider.max = '1';
         slider.value = '0';
     }
+    // The remaining time is the one an operator acts on, so it is the large one.
+    const progress = getInputProgress(input);
+    requireElementById(screen + '-progress').textContent = progress?.remaining ?? '';
+    requireElement('.screen-position', root).textContent = progress?.position ?? '';
+    requireElement('.screen-duration', root).textContent = progress?.duration ?? '';
+
     const running = timed && input.state === 'Running';
     requireElement('.icon-pause', root).classList.toggle('hidden', !running);
     requireElement('.icon-play', root).classList.toggle('hidden', running);
@@ -131,10 +137,8 @@ async function renderVmixWeb() {
     const active = info.inputs[info.active];
     const preview = info.inputs[info.preview];
 
-    requireElementById('active-title').innerHTML = active.title;
-    requireElementById('preview-title').innerHTML = preview.title;
-    requireElementById('active-progress').innerHTML = getInputProgress(active);
-    requireElementById('preview-progress').innerHTML = getInputProgress(preview);
+    requireElementById('active-title').textContent = active.title;
+    requireElementById('preview-title').textContent = preview.title;
     renderScreenControls('preview', preview);
     renderScreenControls('active', active);
 
@@ -148,7 +152,6 @@ async function renderVmixWeb() {
     for (let i = inputLength; i <= INPUTS_SIZE; i++) {
         const inputElem = requireElementById('input-' + i);
         inputElem.classList.add('hidden');
-        inputElem.classList.remove('inline-block');
     }
 
     const enabledBuses = AUDIO_BUSES.filter((bus) => info.audio[getBusName(bus)] !== undefined);
@@ -158,33 +161,25 @@ async function renderVmixWeb() {
         const busInfo = info.audio[getBusName(bus)];
         if (busInfo === undefined) {
             mixerElem.classList.add('hidden');
-            mixerElem.classList.remove('inline-block');
             return;
         }
-        const busHeader = requireElement('.mixer-header', mixerElem);
-        // A bus that is on gets the same outline, tinted header and solid badge as program.
-        const live = busInfo.muted === 'False';
-        mixerElem.classList.toggle('tally-live', live);
-        setColor(requireElement('.badge', busHeader), live, false, 'badge');
         mixerElem.classList.toggle('is-muted', busInfo.muted !== 'False');
-        mixerElem.classList.add('inline-block');
         mixerElem.classList.remove('hidden');
         const volumeElem = requireElement('.volume-value', mixerElem);
         volumeElem.innerHTML = Math.round(busInfo.volume) + '%';
         const volumeCanvas = requireElement<HTMLCanvasElement>('.volume-canvas', mixerElem);
         drawAudioLevels(volumeCanvas, busInfo);
         const muteBtn = requireElement('.mute-btn', mixerElem);
-        setColor(muteBtn, busInfo.muted === 'False');
+        setOn(muteBtn, busInfo.muted === 'False');
         if (bus !== 'M') {
             const sendToMasterBtn = requireElement('.bus-M', mixerElem);
-            setColor(sendToMasterBtn, busInfo.sendToMaster === 'True');
+            setOn(sendToMasterBtn, busInfo.sendToMaster === 'True');
         }
     });
 
     info.inputs.forEach((input: VmixInput, i: number) => {
         // Render input tile
         const inputElem = requireElementById('input-' + i);
-        inputElem.classList.add('inline-block');
         inputElem.classList.remove('hidden');
         const inputTitleElem = requireElement('.input-title', inputElem);
         const inputTitleTip = getInputTitleTip(input, info.inputs);
@@ -192,15 +187,9 @@ async function renderVmixWeb() {
         inputTitleElem.setAttribute('title', inputTitleTip);
         const previewBtn = requireElement('.preview-btn', inputElem);
         previewBtn.setAttribute('title', inputTitleTip);
-        // Tally state: outline and tinted header on the tile, solid number badge.
+        // Tally state: colored outline and header.
         inputElem.classList.toggle('tally-program', i === info.active);
         inputElem.classList.toggle('tally-preview', i === info.preview && i !== info.active);
-        setColor(
-            requireElement('.badge', previewBtn),
-            i === info.active,
-            i === info.preview,
-            'badge',
-        );
         const hasAudio = input.volume !== undefined;
         inputElem.classList.toggle('is-muted', hasAudio && input.muted !== 'False');
 
@@ -213,25 +202,21 @@ async function renderVmixWeb() {
             (hasAudio && input.muted === 'False');
         const hideInput = activeOnly && !isActive;
         inputElem.classList.toggle('hidden', hideInput);
-        inputElem.classList.toggle('inline-block', !hideInput);
-        inputElem.classList.toggle('pr-3', hasAudio);
+        inputElem.classList.toggle('has-audio', hasAudio);
 
         for (let n = 1; n <= 6; n++) {
-            setOverlayColor(
-                requireElement('.overlay' + n + '-btn', inputElem),
-                info.overlays[n] === i,
-            );
+            setOn(requireElement('.overlay' + n + '-btn', inputElem), info.overlays[n] === i);
         }
 
         const audioBtn = requireElement('.audio-btn', inputElem);
-        setColor(audioBtn, input.muted === 'False');
+        setOn(audioBtn, input.muted === 'False');
         if (!hasAudio) {
             audioBtn.classList.add('invisible');
         } else {
             audioBtn.classList.remove('invisible');
         }
         const loopBtn = requireElement('.loop-btn', inputElem);
-        setColor(loopBtn, input.loop === 'True');
+        setOn(loopBtn, input.loop === 'True');
         if (input.type === 'Image') {
             loopBtn.classList.add('invisible');
         } else {
@@ -258,7 +243,7 @@ async function renderVmixWeb() {
         AUDIO_BUSES.forEach((bus) => {
             const busBtn = requireElement('.bus-' + bus, inputElem);
             busBtn.classList.toggle('hidden', !enabledBuses.includes(bus));
-            setColor(busBtn, input.audiobusses.includes(bus));
+            setOn(busBtn, input.audiobusses.includes(bus));
         });
     });
 }
@@ -318,46 +303,28 @@ function formatTime(ms: number): string {
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 }
 
-function getInputProgress(input: VmixInput): string {
-    if (input.duration === '0') return '';
+function getInputProgress(
+    input: VmixInput,
+): { position: string; duration: string; remaining: string } | null {
+    if (input.duration === '0') return null;
     console.assert(['Video', 'AudioFile', 'Photos', 'PowerPoint'].includes(input.type));
     const duration = parseInt(input.duration);
     const position = parseInt(input.position);
-    const remaining = duration - position;
-
-    if (['Photos', 'PowerPoint'].includes(input.type)) {
-        return `${position} / ${duration} / ${remaining}`;
-    }
-    return `${formatTime(position)} / ${formatTime(duration)} / ${formatTime(remaining)}`;
+    // Slides are counted, everything else is timed.
+    const format = ['Photos', 'PowerPoint'].includes(input.type) ? String : formatTime;
+    return {
+        position: format(position),
+        duration: format(duration),
+        remaining: format(duration - position),
+    };
 }
 
 function getInputAudioText(input: VmixInput): string {
     return Math.round(getEffectiveInputVolume(input)) + '%';
 }
 
-function setOverlayColor(btn: Element, active: boolean): void {
-    // Quiet until the overlay is actually on.
-    btn.classList.toggle('btn-primary', active);
-    btn.classList.toggle('btn-ghost', !active);
-    btn.classList.toggle('text-base-content/50', !active);
-}
-
-function setColor(elem: Element, active: boolean, preview = false, type = 'btn'): void {
-    // btn-neutral btn-primary btn-warning
-    if (active) {
-        elem.classList.remove(type + '-neutral');
-        elem.classList.add(type + '-primary');
-        elem.classList.remove(type + '-warning');
-        elem.classList.remove(type + '-outline');
-    } else if (preview) {
-        elem.classList.remove(type + '-neutral');
-        elem.classList.remove(type + '-primary');
-        elem.classList.add(type + '-warning');
-        elem.classList.remove(type + '-outline');
-    } else {
-        elem.classList.add(type + '-neutral');
-        elem.classList.remove(type + '-primary');
-        elem.classList.remove(type + '-warning');
-        elem.classList.remove(type + '-outline');
-    }
+// Lights up a toggle button. The CSS picks the color: blue, or green for an overlay on air.
+function setOn(btn: Element, on: boolean): void {
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', String(on));
 }

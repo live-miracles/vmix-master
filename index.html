@@ -6,7 +6,7 @@
     <title>vMix Master</title>
     <link rel="icon" type="image/png" href="./logo.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <meta name="theme-color" content="#0a0f14" />
+    <meta name="theme-color" content="#12161a" />
     <link rel="stylesheet" href="./output.css" />
     <script src="./Sortable.min.js" defer></script>
     <script src="./js/tools.js" defer></script>
@@ -24,120 +24,17 @@
       }
     </script>
   </head>
-  <body class="bg-base-100 pt-10 text-base-content max-md:pt-[4.0625rem]">
-    <div class="navbar app-header fixed top-0 z-50 min-h-10 w-full border-b border-hairline py-0 max-md:flex-wrap max-md:pt-2 max-md:pb-0">
-      <div class="flex flex-1 items-center gap-1 max-md:order-1">
-        <span class="flex items-center gap-2 px-3 text-sm font-semibold tracking-tight whitespace-nowrap">
-          <img src="./logo.svg" alt="" class="h-5 w-5" />
-          vMix Master
-        </span>
-      </div>
-      <div class="hidden basis-full max-md:order-3 max-md:block"></div>
-      <div class="absolute left-1/2 flex -translate-x-1/2 gap-2 max-md:static max-md:order-4 max-md:translate-x-0 max-md:px-3">
-        <button
-          type="button"
-          class="btn btn-outline btn-accent btn-square btn-xs"
-          aria-label="Settings"
-          title="Settings"
-          onclick="document.getElementById('settings-modal').showModal()">
-          <svg
-            class="h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
-            <path
-              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.73l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.73v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-        </button>
-        <button id="add-box" class="btn btn-accent btn-square btn-xs" aria-label="Add instance" title="Add instance">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 5v14" />
-            <path d="M5 12h14" />
-          </svg>
-        </button>
-        <button
-          id="group-compare"
-          type="button"
-          class="btn btn-accent btn-square btn-xs"
-          aria-label="Group Compare"
-          title="Group Compare"
-          disabled
-          onclick="compareSlaves()">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M1.5 5.4A1.5 1.5 0 0 1 3 3.9h6.5V1.6a.8.8 0 0 1 1.32-.61l5.65 4.8a.8.8 0 0 1 0 1.22l-5.65 4.8a.8.8 0 0 1-1.32-.61V8.9H3a1.5 1.5 0 0 1-1.5-1.5v-2Z" />
-            <path
-              d="M22.5 18.6a1.5 1.5 0 0 1-1.5 1.5h-6.5v2.3a.8.8 0 0 1-1.32.61l-5.65-4.8a.8.8 0 0 1 0-1.22l5.65-4.8a.8.8 0 0 1 1.32.61v2.3H21a1.5 1.5 0 0 1 1.5 1.5v2Z" />
-          </svg>
-        </button>
-      </div>
-      <div class="flex flex-none items-center gap-2 max-md:contents">
-        <div class="flex items-center gap-2 max-md:order-2 max-md:pr-3">
-          <a
-            class="btn btn-outline btn-accent btn-square btn-xs"
-            href="https://github.com/live-miracles/vmix-master/"
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub repository"
-            title="GitHub repository">
-            <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.18 1.18A11 11 0 0 1 12 6.1c.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.13v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
-            </svg>
-          </a>
-          <a
-            href="https://live-miracles.github.io/projects/vmix-master/docs/"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-outline btn-accent btn-square btn-xs"
-            aria-label="Documentation"
-            title="Documentation">
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M12 7v14" />
-              <path
-                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3Z" />
-            </svg>
-          </a>
-          <button
-            type="button"
-            class="btn btn-outline btn-accent btn-square btn-xs"
-            aria-label="Logs"
-            title="Logs"
-            onclick="document.getElementById('logs-modal').showModal()">
-            <svg
-              class="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-              <path d="M14 2v6h6" />
-              <path d="M8 13h8" />
-              <path d="M8 17h8" />
-              <path d="M8 9h2" />
-            </svg>
-          </button>
-        </div>
-        <ul class="menu menu-horizontal px-0 max-md:order-5 max-md:ml-auto max-md:menu-xs">
+  <body class="bg-base-100 pt-12 text-base-content">
+    <header class="app-header fixed top-0 z-50 flex h-12 w-full items-center justify-between gap-2">
+      <span class="flex items-center gap-2.5 text-sm font-semibold whitespace-nowrap">
+        <img src="./logo.svg" alt="" class="h-5 w-5" />
+        vMix Master
+      </span>
+      <nav class="flex items-center gap-1" aria-label="App">
+        <ul class="menu">
           <li>
             <details>
-              <summary>vMix Scripts</summary>
+              <summary>vMix scripts</summary>
               <ul class="right-0 left-auto max-w-[calc(100vw-1rem)] overflow-x-auto bg-base-200 p-1.5">
                 <li>
                   <a
@@ -213,52 +110,174 @@
             </details>
           </li>
         </ul>
-      </div>
-    </div>
+        <span class="mx-1 h-5 w-px bg-hairline-strong max-sm:hidden" aria-hidden="true"></span>
+        <a
+          class="btn btn-ghost btn-square btn-sm max-sm:hidden"
+          href="https://github.com/live-miracles/vmix-master/"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub repository"
+          title="GitHub repository">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.18 1.18A11 11 0 0 1 12 6.1c.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.13v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+          </svg>
+        </a>
+        <a
+          class="btn btn-ghost btn-square btn-sm"
+          href="https://live-miracles.github.io/projects/vmix-master/docs/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Documentation"
+          title="Documentation">
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 7v14" />
+            <path
+              d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3H3Z" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost btn-square btn-sm"
+          aria-label="Logs"
+          title="Logs"
+          onclick="document.getElementById('logs-modal').showModal()">
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+            <path d="M14 2v6h6" />
+            <path d="M8 13h8" />
+            <path d="M8 17h8" />
+            <path d="M8 9h2" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="btn btn-ghost btn-square btn-sm"
+          aria-label="Settings"
+          title="Settings"
+          onclick="document.getElementById('settings-modal').showModal()">
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.73l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.73v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </nav>
+    </header>
 
-    <main class="min-h-[calc(100vh-2.5rem)]">
-      <div id="demo-banner" class="hidden border-b border-info/25 bg-info/10 px-3 py-1.5 text-center text-xs text-info">
-        Demo mode: these are simulated vMix systems, nothing is sent to your network.
+    <main class="min-h-[calc(100vh-3rem)]">
+      <div id="demo-banner" class="hidden border-b border-hairline bg-base-200 px-4 py-2 text-center text-xs text-neutral-content">
+        Demo mode. These vMix systems are simulated and nothing is sent to your network.
         <a class="link font-semibold" href="./">Exit demo</a>
       </div>
-      <section class="border-b border-hairline bg-base-100 px-2 py-3">
-        <div class="flex w-full flex-wrap items-start gap-2" id="boxes"></div>
+      <section class="page-section border-b border-hairline pt-4 pb-5">
+        <div class="section-head">
+          <h2 class="section-title">Instances</h2>
+          <div class="flex items-center gap-2">
+            <button
+              id="group-compare"
+              aria-label="Compare group"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              title="Check that the inputs and buses of all group members match"
+              disabled
+              onclick="compareSlaves()">
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M8 3 4 7l4 4" />
+                <path d="M4 7h16" />
+                <path d="m16 21 4-4-4-4" />
+                <path d="M20 17H4" />
+              </svg>
+              <span class="max-[26rem]:hidden">Compare group</span>
+            </button>
+            <button id="add-box" type="button" class="btn btn-neutral btn-sm">
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+              Add instance
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] items-start gap-3" id="boxes"></div>
         <datalist id="hosts">
           <option value="192.168.154.x"></option>
         </datalist>
       </section>
 
-      <section class="min-w-0 px-2 pt-5 pb-8">
+      <section class="page-section min-w-0 pt-5 pb-10">
         <div class="w-full">
-          <div id="welcome" class="mx-auto mb-5 max-w-2xl rounded-box border border-hairline-strong bg-base-200 p-6 text-center">
+          <div id="welcome" class="mx-auto mb-5 max-w-2xl rounded-box border border-hairline bg-base-200 px-6 py-8 text-center">
             <h2 class="text-xl font-semibold tracking-tight">Control vMix from your browser</h2>
             <p class="mx-auto mt-2 max-w-xl text-sm text-neutral-content">
-              Enter the address of your vMix in the box above, for example <code>192.168.1.20</code>. Add more systems with the + button to control
-              several at once. Just looking? Try three simulated systems, no vMix needed.
+              Enter the address of your vMix in the box above, for example <code>192.168.1.20</code>. Use Add instance to control several at once.
+              Just looking? Try three simulated systems, no vMix needed.
             </p>
-            <a class="btn btn-primary btn-sm mt-4" href="?demo">Try the demo</a>
+            <a class="btn btn-accent btn-sm mt-4" href="?demo">Try the demo</a>
           </div>
           <div class="vmix-web">
             <div id="vmix-container" class="hidden pb-5">
-              <div id="vmix-screens" class="grid grid-cols-1 items-stretch gap-2 md:grid-cols-[1fr_auto_1fr]">
-                <div class="flex min-w-0 flex-col gap-1">
-                  <div
-                    id="preview-title"
-                    class="wrap flex min-h-14 flex-1 items-center justify-center rounded-lg bg-warning px-3 py-2 text-center text-lg font-semibold text-base-100"></div>
-                  <div
-                    id="preview-progress"
-                    class="flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-base-200 px-2 text-center text-xl font-semibold tabular-nums"
-                    title="Position / Duration / Remaining"></div>
-                  <div id="preview-controls" class="flex items-center gap-2">
+              <div id="vmix-screens" class="grid grid-cols-1 items-stretch gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+                <div class="monitor monitor-preview">
+                  <div class="monitor-head">
+                    <div class="min-w-0">
+                      <span class="monitor-tag">Preview</span>
+                      <div id="preview-title" class="monitor-title wrap"></div>
+                    </div>
+                    <div id="preview-progress" class="monitor-time" title="Time remaining"></div>
+                  </div>
+                  <div id="preview-controls" class="flex items-center gap-3">
+                    <span class="screen-position monitor-stamp" title="Position"></span>
                     <input
                       type="range"
                       min="0"
                       max="1"
                       value="0"
                       step="1"
-                      class="screen-slider range range-xs range-warning min-w-0 flex-1"
+                      class="screen-slider range range-warning min-w-0 flex-1"
                       aria-label="Preview position"
                       disabled />
+                    <span class="screen-duration monitor-stamp" title="Duration"></span>
                     <button class="restart-btn btn btn-neutral btn-sm" onclick="restartScreen('preview')" disabled>Restart</button>
                     <button
                       class="play-btn btn btn-neutral btn-sm btn-square"
@@ -273,37 +292,45 @@
                     </button>
                   </div>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 md:grid-cols-2 md:grid-rows-3">
+
+                <div class="grid grid-cols-3 gap-2 md:max-lg:order-last md:max-lg:col-span-2 md:max-lg:grid-cols-6 lg:grid-cols-2 lg:grid-rows-3">
                   <button
-                    class="btn btn-neutral h-full min-h-10 px-1 md:w-24"
+                    class="btn btn-neutral h-full min-h-11 px-1 lg:w-26"
                     onclick="transition('QuickPlay')"
                     title="Cut the preview input to program and play it from the start">
                     Quick Play
                   </button>
-                  <button class="btn btn-neutral h-full min-h-10 px-1 md:w-24" onclick="transition('Cut')">Cut</button>
-                  <button class="btn btn-neutral h-full min-h-10 px-1 md:w-24" onclick="transition('Stinger1')">Stinger 1</button>
-                  <button class="btn btn-neutral h-full min-h-10 px-1 md:w-24" onclick="transition('Stinger2')">Stinger 2</button>
-                  <button class="btn btn-neutral h-full min-h-10 px-1 md:w-24" onclick="transition('Fade')">Fade</button>
-                  <button class="ftb-btn btn btn-soft btn-error h-full min-h-10 px-1 md:w-24" onclick="transition('FadeToBlack')">FTB</button>
+                  <button class="btn btn-neutral h-full min-h-11 px-1 lg:w-26" onclick="transition('Cut')">Cut</button>
+                  <button class="btn btn-neutral h-full min-h-11 px-1 lg:w-26" onclick="transition('Stinger1')">Stinger 1</button>
+                  <button class="btn btn-neutral h-full min-h-11 px-1 lg:w-26" onclick="transition('Stinger2')">Stinger 2</button>
+                  <button class="btn btn-neutral h-full min-h-11 px-1 lg:w-26" onclick="transition('Fade')">Fade</button>
+                  <button
+                    class="ftb-btn btn btn-soft btn-error h-full min-h-11 px-1 lg:w-26"
+                    onclick="transition('FadeToBlack')"
+                    title="Fade to black">
+                    FTB
+                  </button>
                 </div>
-                <div class="flex min-w-0 flex-col gap-1">
-                  <div
-                    id="active-title"
-                    class="wrap flex min-h-14 flex-1 items-center justify-center rounded-lg bg-program-deep px-3 py-2 text-center text-lg font-semibold text-header-content"></div>
-                  <div
-                    id="active-progress"
-                    class="flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-base-200 px-2 text-center text-xl font-semibold tabular-nums"
-                    title="Position / Duration / Remaining"></div>
-                  <div id="active-controls" class="flex items-center gap-2">
+                <div class="monitor monitor-active">
+                  <div class="monitor-head">
+                    <div class="min-w-0">
+                      <span class="monitor-tag">Program</span>
+                      <div id="active-title" class="monitor-title wrap"></div>
+                    </div>
+                    <div id="active-progress" class="monitor-time" title="Time remaining"></div>
+                  </div>
+                  <div id="active-controls" class="flex items-center gap-3">
+                    <span class="screen-position monitor-stamp" title="Position"></span>
                     <input
                       type="range"
                       min="0"
                       max="1"
                       value="0"
                       step="1"
-                      class="screen-slider range range-xs range-primary min-w-0 flex-1"
-                      aria-label="Active position"
+                      class="screen-slider range range-program min-w-0 flex-1"
+                      aria-label="Program position"
                       disabled />
+                    <span class="screen-duration monitor-stamp" title="Duration"></span>
                     <button class="restart-btn btn btn-neutral btn-sm" onclick="restartScreen('active')" disabled>Restart</button>
                     <button
                       class="play-btn btn btn-neutral btn-sm btn-square"
@@ -320,22 +347,25 @@
                 </div>
               </div>
 
-              <h3 class="mt-6 mb-2 text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Audio buses</h3>
-              <div id="vmix-buses" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-1"></div>
+              <div class="section-head mt-5"><h2 class="section-title">Audio buses</h2></div>
+              <div
+                id="vmix-buses"
+                class="grid max-sm:grid-cols-[repeat(auto-fill,minmax(12.5rem,1fr))] grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-2"></div>
 
-              <div class="mt-6 mb-2 flex items-center justify-between gap-3">
-                <h3 class="text-xs font-semibold tracking-widest uppercase text-neutral-content/70">Inputs</h3>
-                <label class="flex cursor-pointer items-center gap-2 text-xs text-neutral-content/70 select-none">
+              <div class="section-head mt-5">
+                <h2 class="section-title">Inputs</h2>
+                <label class="flex cursor-pointer items-center gap-2 text-[0.8125rem] text-neutral-content select-none">
                   <input id="active-only" type="checkbox" class="url-param switch" />
                   Active only
                 </label>
               </div>
-              <div id="vmix-inputs" class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-1"></div>
+              <div id="vmix-inputs" class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-2"></div>
             </div>
           </div>
 
-          <div class="custom-functions mt-3">
-            <div class="fn-panel mx-auto w-full max-w-5xl">
+          <div class="custom-functions">
+            <div class="section-head"><h2 class="section-title">Functions</h2></div>
+            <div class="fn-panel w-full">
               <div id="fn-mount"></div>
               <div class="fn-raw">
                 <label for="rawRequest" class="fn-raw-label">Raw request</label>
@@ -347,7 +377,7 @@
                   spellcheck="false"
                   autocomplete="off"
                   class="url-param fn-raw-input" />
-                <button id="execute-btn" class="btn btn-soft btn-accent btn-xs">Send</button>
+                <button id="execute-btn" class="btn btn-neutral btn-sm">Send</button>
               </div>
             </div>
           </div>
@@ -358,15 +388,15 @@
     <dialog id="logs-modal" class="modal">
       <div class="modal-box max-h-[90vh] max-w-4xl">
         <form method="dialog">
-          <button class="btn btn-circle btn-ghost btn-sm absolute top-2 right-2" aria-label="Close logs">
+          <button class="btn btn-square btn-ghost btn-sm absolute top-3 right-3" aria-label="Close logs">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
               <path d="M6 6l12 12" />
               <path d="M18 6L6 18" />
             </svg>
           </button>
         </form>
-        <h2 class="mb-3 text-xl font-bold">Logs</h2>
-        <div class="logs h-[70vh] overflow-y-scroll rounded-lg border border-hairline-strong bg-base-100 p-3 font-mono text-xs"></div>
+        <h2 class="modal-title">Logs</h2>
+        <div class="logs h-[70vh] overflow-y-scroll rounded-lg border border-hairline bg-base-100 p-3 font-mono text-xs"></div>
       </div>
       <form method="dialog" class="modal-backdrop">
         <button>close</button>
@@ -376,14 +406,14 @@
     <dialog id="compare-modal" class="modal">
       <div class="modal-box max-h-[90vh] max-w-4xl">
         <form method="dialog">
-          <button class="btn btn-circle btn-ghost btn-sm absolute top-2 right-2" aria-label="Close comparison">
+          <button class="btn btn-square btn-ghost btn-sm absolute top-3 right-3" aria-label="Close comparison">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
               <path d="M6 6l12 12" />
               <path d="M18 6L6 18" />
             </svg>
           </button>
         </form>
-        <h2 class="mb-3 text-xl font-bold">Group Compare</h2>
+        <h2 class="modal-title">Compare group</h2>
         <div id="compare-report"></div>
       </div>
       <form method="dialog" class="modal-backdrop">
@@ -393,7 +423,7 @@
 
     <dialog id="box-delete-modal" class="modal">
       <div class="modal-box max-w-sm">
-        <h2 class="text-lg font-bold">Delete vMix instance?</h2>
+        <h2 class="modal-title">Delete vMix instance?</h2>
         <p class="py-3 text-sm">
           <span class="box-delete-name font-semibold"></span><span class="box-delete-host"></span> will be removed from this page.
         </p>
@@ -401,7 +431,7 @@
           <form method="dialog">
             <button class="btn btn-ghost btn-sm">Cancel</button>
           </form>
-          <button id="confirm-box-delete" class="btn btn-soft btn-error btn-sm">Delete</button>
+          <button id="confirm-box-delete" class="btn btn-error btn-sm">Delete</button>
         </div>
       </div>
       <form method="dialog" class="modal-backdrop">
@@ -412,19 +442,19 @@
     <dialog id="settings-modal" class="modal">
       <div class="modal-box max-h-[90vh] max-w-2xl">
         <form method="dialog">
-          <button class="btn btn-circle btn-ghost btn-sm absolute top-2 right-2" aria-label="Close settings">
+          <button class="btn btn-square btn-ghost btn-sm absolute top-3 right-3" aria-label="Close settings">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
               <path d="M6 6l12 12" />
               <path d="M18 6L6 18" />
             </svg>
           </button>
         </form>
-        <h2 class="mb-4 text-xl font-bold">Settings</h2>
+        <h2 class="modal-title">Settings</h2>
 
         <div class="mb-5 flex items-start justify-between gap-4">
           <div>
-            <label for="refresh-rate" class="font-semibold">Refresh rate</label>
-            <p class="text-sm opacity-70">How often the status of every vMix is fetched again to update the dashboard.</p>
+            <label for="refresh-rate" class="text-sm font-semibold">Refresh rate</label>
+            <p class="text-sm text-neutral-content">How often the status of every vMix is fetched again to update the dashboard.</p>
           </div>
           <div class="flex shrink-0 items-center gap-2">
             <input
@@ -435,13 +465,13 @@
               min="1"
               value="1"
               placeholder="1" />
-            <span class="text-sm opacity-70">sec</span>
+            <span class="text-sm text-neutral-content">sec</span>
           </div>
         </div>
 
         <div class="mb-3 flex items-center justify-between gap-3">
-          <h3 class="font-semibold">Host / API URL Suggestions</h3>
-          <button id="add-host-option" type="button" class="btn btn-outline btn-xs">
+          <h3 class="text-sm font-semibold">Address suggestions</h3>
+          <button id="add-host-option" type="button" class="btn btn-neutral btn-sm">
             <svg
               class="h-3.5 w-3.5"
               viewBox="0 0 24 24"
