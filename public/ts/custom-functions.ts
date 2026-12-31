@@ -293,13 +293,9 @@ function renderCustomFunctions() {
         },
     ];
 
-    // How a function changes things, shown as the color of its Run button.
-    const kindOf = (func: string) => {
-        if (/StartStop/.test(func)) return 'toggle';
-        if (/Start|On$/.test(func)) return 'on';
-        if (/Stop|Off$/.test(func)) return 'off';
-        return 'plain';
-    };
+    // Functions that stop or turn something off have a red Run button, so they stand out in the list.
+    const kindOf = (func: string) =>
+        !/StartStop/.test(func) && /Stop|Off$/.test(func) ? 'off' : 'plain';
 
     // "BusAAudioOn" -> "Bus A Audio On"
     const humanize = (func: string) =>

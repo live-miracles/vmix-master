@@ -49,7 +49,7 @@ browser sends the requests to your vMix machines.
 | Panel            | Everything below the boxes: program and preview, audio buses, and the inputs.                                                                 |
 | Function buttons | The cards under the panel for outputs, transitions, audio, playback, timers, scripts, and a raw request box for any vMix function.            |
 
-A group master is shown with a **MASTER** label on its group button and a green outline. A
+A group master is shown with a **Master** label on its group button and a blue outline. A
 master that is not in a group only controls itself.
 
 ## Where your setup is stored

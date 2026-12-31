@@ -9,17 +9,17 @@ function extractLeadingNumbers(input: string): string {
 }
 
 function getError(type: string, msg: string): string {
-    return `<div><span class="text-error font-semibold">Error: ${type}.</span> ${msg}</div>`;
+    return `<div class="compare-item"><span class="text-error font-semibold">Error: ${type}.</span> ${msg}</div>`;
 }
 
 function getWarning(type: string, msg: string): string {
-    return `<div><span class="text-warning font-semibold">Warning: ${type}.</span> ${msg}</div>`;
+    return `<div class="compare-item"><span class="text-warning font-semibold">Warning: ${type}.</span> ${msg}</div>`;
 }
 
 function getCompareBoxName(num: number): string {
     const box = getBox(num);
     const name = box === null ? 'vMix instance' : getBoxName(box) || 'vMix instance';
-    return `<span class="font-semibold text-accent">${new Option(name).innerHTML}</span>`;
+    return `<span class="font-semibold text-info">${new Option(name).innerHTML}</span>`;
 }
 
 function similarTypes(type1: string, type2: string): boolean {
@@ -36,7 +36,7 @@ function similarTypes(type1: string, type2: string): boolean {
 
 function compareSlaves() {
     const modal = document.getElementById('compare-modal') as HTMLDialogElement;
-    const reportClassName = 'w-full max-w-none ';
+    const reportClassName = 'w-full max-w-none text-sm ';
     const compareReport = requireElementById('compare-report');
     modal.showModal();
     const infoMsg = `
@@ -215,7 +215,7 @@ function compareSlaves() {
         compareReport.className = reportClassName;
     } else {
         compareReport.className = reportClassName;
-        innerHtml += 'Looks good 👍';
+        innerHtml += '<p>No differences found. All group members match.</p>';
     }
     if (errors.length > 0 && warnings.length > 0) {
         innerHtml += '<div class="divider"></div>';

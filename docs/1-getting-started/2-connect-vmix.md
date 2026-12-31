@@ -18,7 +18,7 @@ vMix Master cannot use a Web Controller that has a password, see
 ## Add a system
 
 1. Open [vMix Master](https://live-miracles.github.io/vmix-master/) in Chrome.
-2. Use the **+** button in the top bar. A new box appears with its address field open.
+2. Use the **Add instance** button above the boxes. A new box appears with its address field open.
 3. Type the address of the vMix machine and press **Enter**.
 
 The address can be written in any of these ways:

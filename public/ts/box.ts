@@ -30,7 +30,7 @@ function showUndoToast(message: string, onUndo: () => void): void {
     toast.innerHTML = `
         <div class="alert alert-soft py-2 text-sm">
           <span class="undo-message"></span>
-          <button class="btn btn-soft btn-accent btn-xs">Undo</button>
+          <button class="btn btn-ghost btn-accent btn-xs">Undo</button>
         </div>`;
     requireElement('.undo-message', toast).textContent = message;
     requireElement('button', toast).addEventListener('click', () => {
@@ -140,22 +140,18 @@ function updateBoxMasterStyles() {
         const isMaster = box.classList.contains('is-master');
         const isGroup = getBoxGroup(box);
         // Master only changes behaviour when it is in a group (actions then fan out), so the
-        // MASTER label and the green outline are for the group master. Otherwise it is just selected.
+        // Master label and the blue outline are for the group master. Otherwise it is just selected.
         const isGroupMaster = isMaster && isGroup;
-        panel.classList.toggle('border-primary', isGroupMaster);
-        panel.classList.toggle('border-accent', isMaster && !isGroup);
-        panel.classList.toggle('border-hairline-strong', !isMaster);
+        panel.classList.toggle('border-accent', isGroupMaster);
+        panel.classList.toggle('border-field-border', isMaster && !isGroup);
+        panel.classList.toggle('border-hairline', !isMaster);
         const groupBtn = requireElement('.group-btn', box);
-        groupBtn.classList.toggle('btn-primary', isGroup);
-        groupBtn.classList.toggle('btn-soft', isGroup);
+        groupBtn.classList.toggle('btn-accent', isGroup);
+        groupBtn.classList.toggle('btn-soft', isGroup && !isMaster);
         groupBtn.classList.toggle('btn-ghost', !isGroup);
-        groupBtn.classList.toggle('opacity-70', !isGroup);
         groupBtn.setAttribute('aria-pressed', String(isGroup));
         // The group master shows its role next to the icon, so the button grows to fit the label.
         groupBtn.classList.toggle('btn-square', !isGroupMaster);
-        groupBtn.classList.toggle('w-5', !isGroupMaster);
-        groupBtn.classList.toggle('p-0', !isGroupMaster);
-        groupBtn.classList.toggle('px-1.5', isGroupMaster);
         requireElement('.master-label', box).classList.toggle('hidden', !isGroupMaster);
         const groupState = isGroupMaster
             ? 'Group master (click to remove from group)'
@@ -224,7 +220,7 @@ function startBoxFieldEdit(box: Element, field: 'name' | 'host'): void {
         input.setAttribute('list', 'hosts');
     }
     input.value = store.value;
-    input.setAttribute('aria-label', isName ? 'Box name' : 'vMix address');
+    input.setAttribute('aria-label', isName ? 'Instance name' : 'vMix address');
     const meta = isName ? null : requireElement('.vmixMeta', box);
     display.classList.add('hidden');
     meta?.classList.add('hidden');
@@ -272,31 +268,31 @@ function startBoxFieldEdit(box: Element, field: 'name' | 'host'): void {
 function createBox(name: string, host: string, num: number, group = false): HTMLDivElement {
     const box = document.createElement('div');
     const boxName = name || getDefaultBoxName(num);
-    box.className = 'box w-72 shrink-0';
+    box.className = 'box min-w-0';
     box.innerHTML = `
-        <div class="box-panel container max-w-full cursor-grab rounded-md border border-hairline-strong bg-base-200 p-2.5">
+        <div class="box-panel cursor-grab rounded-box border bg-base-200 px-3.5 py-3">
           <span class="box-number hidden">${num}</span>
-          <div class="mb-1 flex items-start gap-2">
-            <div class="flex min-w-0 flex-1 items-center gap-1.5">
+          <div class="flex items-center gap-2">
+            <div class="flex min-w-0 flex-1 items-center gap-2">
               <span class="status-dot h-2 w-2 shrink-0 rounded-full bg-base-content/30" title="Not connected"></span>
               <div class="boxDisplayName min-w-0 cursor-text select-none overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold" title="${getBoxNameTitle(boxName)}">${getHtmlAttributeText(boxName)}</div>
             </div>
-            <div class="flex shrink-0 items-center justify-center gap-0.5">
-              <button class="group-btn focus btn btn-square h-5 min-h-0 w-5 gap-1 p-0" aria-pressed="false">
-                <svg class="group-on hidden h-3 w-3" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="flex shrink-0 items-center justify-center gap-1">
+              <button class="group-btn btn btn-xs btn-square" aria-pressed="false">
+                <svg class="group-on hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
                   <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
-                <svg class="group-off h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="group-off h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
                 </svg>
-                <span class="master-label hidden text-[10px] leading-none font-semibold">MASTER</span>
+                <span class="master-label hidden font-semibold">Master</span>
               </button>
-              <button class="close-btn focus btn btn-square btn-ghost h-5 min-h-0 w-5 p-0 text-base-content/50 hover:text-error" title="Delete box" aria-label="Delete box">
-                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button class="close-btn btn btn-xs btn-square btn-ghost hover:text-error" title="Delete instance" aria-label="Delete instance">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 6h18" />
                   <path d="M8 6V4h8v2" />
                   <path d="M19 6l-1 14H6L5 6" />
@@ -306,11 +302,11 @@ function createBox(name: string, host: string, num: number, group = false): HTML
               </button>
             </div>
           </div>
-          <div class="mb-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
+          <div class="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
             <div class="boxDisplayHost min-w-0 cursor-text select-none truncate"></div>
             <div class="vmixMeta flex min-w-0 flex-1 items-center gap-1.5"></div>
           </div>
-          <div class="vmixInfo min-w-0 text-sm"></div>
+          <div class="vmixInfo mt-2.5 flex min-w-0 flex-col gap-1.5 text-[0.8125rem] empty:hidden"></div>
           <input type="hidden" value="${getHtmlAttributeText(boxName)}" class="name-input" name="vmix-name">
           <input type="hidden" value="${getHtmlAttributeText(host)}" class="host-input" name="vmix-host">
           <input type="hidden" value="${group ? '1' : '0'}" class="group-input" name="vmix-group">
