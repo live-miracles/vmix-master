@@ -8,7 +8,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: 'Input',
         value: '',
-        width: 'w-16',
+        width: '4rem',
         min: '1',
         max: '100',
     };
@@ -17,7 +17,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: '0-24',
         value: '',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
         max: '24',
     };
@@ -26,7 +26,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: '0-100',
         value: '100',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
         max: '100',
     };
@@ -35,7 +35,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: 'min',
         value: '',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
         max: '10000',
     };
@@ -44,7 +44,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: 'sec',
         value: '',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
         max: '10000',
     };
@@ -53,7 +53,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: 'ms',
         value: '3000',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
         max: '60000',
     };
@@ -62,7 +62,7 @@ function renderCustomFunctions() {
         type: 'number',
         placeholder: '0',
         value: '',
-        width: 'w-16',
+        width: '4rem',
         min: '0',
     };
     const scriptName = {
@@ -70,7 +70,7 @@ function renderCustomFunctions() {
         type: 'text',
         placeholder: 'Script Name',
         value: '',
-        width: 'w-36',
+        width: '9rem',
     };
 
     // A field sent as one named parameter of the request: Value, or SelectedName for titles.
@@ -86,7 +86,7 @@ function renderCustomFunctions() {
         placeholder,
         type: options.type ?? 'text',
         value: '',
-        width: options.width ?? 'w-24',
+        width: options.width ?? '6rem',
         min: options.min,
         max: options.max,
         step: options.step,
@@ -100,16 +100,16 @@ function renderCustomFunctions() {
     ) =>
         arg('Value', label, placeholder, {
             type: 'number',
-            width: placeholder.length > 5 ? 'w-20' : 'w-16',
+            width: placeholder.length > 5 ? '5rem' : '4rem',
             min,
             max,
             step,
         });
-    const bus = arg('Value', 'Bus', 'A-G', { width: 'w-14' });
+    const bus = arg('Value', 'Bus', 'A-G', { width: '3.5rem' });
     const speed = number('Speed', '0-1', '0', '1', '0.1');
-    const time = arg('Value', 'hh:mm:ss', '00:05:00', { width: 'w-24' });
-    const field = arg('SelectedName', 'Field', 'optional', { width: 'w-28' });
-    const text = arg('Value', 'Text', 'Text', { width: 'w-40' });
+    const time = arg('Value', 'hh:mm:ss', '00:05:00', { width: '6rem' });
+    const field = arg('SelectedName', 'Field', 'optional', { width: '7rem' });
+    const text = arg('Value', 'Text', 'Text', { width: '10rem' });
 
     const none: any[] = [];
     // Names are the vMix API function names. Functions that discard data, replace the whole
@@ -331,7 +331,8 @@ function renderCustomFunctions() {
                     type="${input.type}"
                     placeholder="${placeholder}"
                     name="${input.name}"
-                    class="${input.name}-param ${input.width}"
+                    class="${input.name}-param"
+                    style="width: ${input.width}"
                     ${input.key ? `data-key="${input.key}"` : ''}
                     value="${input.value}"
                     min="${input.min ?? ''}"

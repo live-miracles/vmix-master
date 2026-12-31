@@ -8,15 +8,15 @@ function extractLeadingNumbers(input) {
     return '';
 }
 function getError(type, msg) {
-    return `<div class="compare-item"><span class="text-error font-semibold">Error: ${type}.</span> ${msg}</div>`;
+    return `<div class="compare-item"><span class="compare-error">Error: ${type}.</span> ${msg}</div>`;
 }
 function getWarning(type, msg) {
-    return `<div class="compare-item"><span class="text-warning font-semibold">Warning: ${type}.</span> ${msg}</div>`;
+    return `<div class="compare-item"><span class="compare-warning">Warning: ${type}.</span> ${msg}</div>`;
 }
 function getCompareBoxName(num) {
     const box = getBox(num);
     const name = box === null ? 'vMix instance' : getBoxName(box) || 'vMix instance';
-    return `<span class="font-semibold text-info">${new Option(name).innerHTML}</span>`;
+    return `<span class="compare-name">${new Option(name).innerHTML}</span>`;
 }
 function similarTypes(type1, type2) {
     const audioTypes = ['Audio', 'VideoCall'];
@@ -31,7 +31,7 @@ function similarTypes(type1, type2) {
 }
 function compareSlaves() {
     const modal = document.getElementById('compare-modal');
-    const reportClassName = 'w-full max-w-none text-sm ';
+    const reportClassName = 'compare-report';
     const compareReport = requireElementById('compare-report');
     modal.showModal();
     const infoMsg = `
@@ -46,7 +46,7 @@ function compareSlaves() {
         <code>05_3</code> or <code>05_03</code>.</p>`;
     const master = getMaster();
     if (master === null) {
-        compareReport.className = reportClassName + 'prose';
+        compareReport.className = reportClassName + ' compare-help';
         compareReport.innerHTML = infoMsg;
         return;
     }
@@ -54,7 +54,7 @@ function compareSlaves() {
     targets.unshift(master);
     const nums = removeDuplicates(targets);
     if (nums.length === 1) {
-        compareReport.className = reportClassName + 'prose';
+        compareReport.className = reportClassName + ' compare-help';
         compareReport.innerHTML = infoMsg;
         return;
     }

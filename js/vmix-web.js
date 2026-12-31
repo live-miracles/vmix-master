@@ -19,7 +19,7 @@ function prerenderVmixWeb() {
             <button class="bus-volume-plus cell" onclick="adjustBusVolume('${bus}', 3)" aria-label="Volume up" title="Volume up">+</button>
           </div>
           <button class="mute-btn cell cell-solo" onclick="toggleBusAudio('${bus}')" aria-label="Toggle bus audio" title="Toggle bus audio">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
           </button>
           ${bus === 'M' ? '' : `<button class="bus-M cell cell-solo" onclick="toggleSendToMaster('${bus}')" title="Send to Master">M</button>`}
         </div>
@@ -39,7 +39,7 @@ function prerenderVmixWeb() {
             .join('')}
               </div>
               <button class="loop-btn cell cell-solo" onclick="loopInput(${i})" aria-label="Toggle loop" title="Toggle loop">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
               </button>
             </div>
             <div class="input-audio-row tile-row ctl-row">
@@ -49,7 +49,7 @@ function prerenderVmixWeb() {
                 <button class="input-volume-plus cell" onclick="adjustInputAudio(${i}, 1)" aria-label="Volume up" title="Volume up">+</button>
               </div>
               <button class="audio-btn cell cell-solo" onclick="muteInput(${i})" aria-label="Toggle audio" title="Toggle audio">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><g class="sound-on"><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></g><g class="sound-off"><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g></svg>
               </button>
               <div class="seg">
                 ${AUDIO_BUSES.map((bus) => `<button class="bus-${bus} audio-bus-btn cell" onclick="toggleAudioBus(${i}, '${bus}')" title="Send to bus ${bus}">${bus}</button>`).join('')}

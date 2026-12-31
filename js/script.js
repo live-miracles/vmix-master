@@ -102,10 +102,10 @@ function renderHostDatalist() {
 function addHostOptionRow(name = '', host = '') {
     const hostOptions = requireElementById('host-options');
     const row = document.createElement('div');
-    row.className = 'host-option-row flex items-center gap-2';
+    row.className = 'host-option-row';
     row.innerHTML = `
-        <button type="button" class="host-option-handle btn btn-ghost btn-square btn-sm cursor-grab" aria-label="Reorder host suggestion" title="Reorder host suggestion">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <button type="button" class="host-option-handle btn btn-ghost btn-square btn-sm" aria-label="Reorder host suggestion" title="Reorder host suggestion">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="M9 5h.01" />
             <path d="M15 5h.01" />
             <path d="M9 12h.01" />
@@ -114,10 +114,10 @@ function addHostOptionRow(name = '', host = '') {
             <path d="M15 19h.01" />
           </svg>
         </button>
-        <input type="text" class="host-option-name input input-sm w-36" placeholder="Name" value="">
-        <input type="text" class="host-option-host input input-sm flex-1" placeholder="IP, host:port, or URL" value="">
-        <button type="button" class="remove-host-option btn btn-ghost btn-square btn-sm hover:text-error" aria-label="Remove host suggestion">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <input type="text" class="host-option-name input input-sm" placeholder="Name" value="">
+        <input type="text" class="host-option-host input input-sm" placeholder="IP, host:port, or URL" value="">
+        <button type="button" class="remove-host-option btn btn-ghost btn-square btn-sm btn-delete" aria-label="Remove host suggestion">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
             <path d="M5 12h14" />
           </svg>
         </button>`;
@@ -188,10 +188,10 @@ let refreshRate = 1;
     refreshInstances();
     new Sortable(document.getElementById('boxes'), {
         animation: 150,
-        handle: '.cursor-grab', // Draggable by the entire row
+        handle: '.box-panel', // Draggable by the entire row
         filter: '.box-field-edit', // Keep text selection working while renaming
         preventOnFilter: false,
-        ghostClass: 'bg-base-300', // Adds a class for the dragged item
+        ghostClass: 'drag-ghost', // Marks the place of the dragged item
         onEnd: function (_e) {
             updateBoxNums();
             updateBoxesParam();
@@ -203,7 +203,7 @@ let refreshRate = 1;
     new Sortable(document.getElementById('host-options'), {
         animation: 150,
         handle: '.host-option-handle',
-        ghostClass: 'bg-base-300',
+        ghostClass: 'drag-ghost',
         onEnd: saveHostOptions,
     });
 })();
