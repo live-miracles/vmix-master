@@ -1180,21 +1180,22 @@
         height: 1px;
         background: var(--color-hairline-strong);
     }
+}
 
-    /* The comparison report is rendered as prose; match it to the dark surface. */
-    .prose {
-        --tw-prose-body: var(--color-neutral-content);
-        --tw-prose-headings: var(--color-base-content);
-        --tw-prose-bold: var(--color-base-content);
-        --tw-prose-links: var(--color-info);
-        --tw-prose-code: var(--color-base-content);
-        --tw-prose-bullets: var(--color-hairline-strong);
-        --tw-prose-counters: var(--color-hairline-strong);
-        --tw-prose-hr: var(--color-hairline-strong);
-        --tw-prose-th-borders: var(--color-hairline-strong);
-        --tw-prose-td-borders: var(--color-hairline);
-        max-width: none;
-    }
+/* The comparison help is rendered as prose; match it to the dark surface. Outside any layer, because
+   the typography plugin sets its light colors in a later layer than the components. */
+.prose {
+    --tw-prose-body: var(--color-neutral-content);
+    --tw-prose-bold: var(--color-base-content);
+    --tw-prose-code: var(--color-base-content);
+    --tw-prose-bullets: var(--color-field-border);
+}
+.prose b {
+    color: var(--color-base-content);
+}
+.prose code::before,
+.prose code::after {
+    content: none;
 }
 
 .wrap {
