@@ -179,11 +179,10 @@ function show(header: string, msg: string, isError = false): void {
     const logs = requireElement('.logs');
     logs.innerHTML =
         `
-        <div class="divider mb-1 mt-3 text-info">
+        <div class="divider log-head">
           ${getShortText(header, 80)}
         </div>
-        <p ${isError ? 'class="text-error"' : ''}>${new Option(msg).innerHTML}</p>` +
-        logs.innerHTML;
+        <p ${isError ? 'class="log-error"' : ''}>${new Option(msg).innerHTML}</p>` + logs.innerHTML;
 }
 
 function showError(header: string, msg: string): void {
@@ -200,9 +199,9 @@ function showNotice(message: string): void {
     document.getElementById('notice-toast')?.remove();
     const toast = document.createElement('div');
     toast.id = 'notice-toast';
-    toast.className = 'toast z-50';
+    toast.className = 'toast';
     toast.setAttribute('role', 'alert');
-    toast.innerHTML = `<div class="alert border-error/60 text-sm"><span class="notice-message"></span></div>`;
+    toast.innerHTML = `<div class="alert alert-error"><span class="notice-message"></span></div>`;
     requireElement('.notice-message', toast).textContent = message;
     document.body.appendChild(toast);
     noticeTimer = window.setTimeout(() => toast.remove(), 6000);
@@ -252,10 +251,7 @@ function getResponsiveTitle(str: string): string {
     const left = getHtmlAttributeText(str.slice(0, splitIndex));
     const right = getHtmlAttributeText(str.slice(splitIndex));
     // whitespace-pre keeps a space at the split point, which would otherwise collapse.
-    return (
-        `<span class="min-w-0 overflow-hidden whitespace-pre text-ellipsis">${left}</span>` +
-        `<span class="shrink-0 whitespace-pre">${right}</span>`
-    );
+    return `<span class="title-start">${left}</span>` + `<span class="title-end">${right}</span>`;
 }
 
 function getBoxNameTitle(name: string): string {

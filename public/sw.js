@@ -1,8 +1,8 @@
-const CACHE_NAME = 'vmix-master-v9';
+const CACHE_NAME = 'vmix-master-v10';
 const CORE_ASSETS = [
     './',
     './index.html',
-    './output.css',
+    './style.css',
     './logo.svg',
     './fonts/inter-latin-wght-normal.woff2',
     './fonts/inter-latin-ext-wght-normal.woff2',

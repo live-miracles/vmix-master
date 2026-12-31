@@ -109,10 +109,7 @@ function setVmixInfo(number: number, info: VmixFetchInfo | null): void {
 
 function setBoxStatus(box: Element, status: 'ok' | 'error' | 'pending' | 'idle', title: string) {
     const dot = requireElement('.status-dot', box);
-    dot.classList.toggle('bg-success', status === 'ok');
-    dot.classList.toggle('bg-error', status === 'error');
-    dot.classList.toggle('bg-base-content/30', status === 'idle' || status === 'pending');
-    dot.classList.toggle('animate-pulse', status === 'pending');
+    dot.setAttribute('data-status', status);
     dot.title = title;
 }
 
@@ -136,7 +133,7 @@ function renderVmixInfo(box: Element): void {
             infoElem.innerHTML = '';
         } else {
             setBoxStatus(box, 'pending', 'Connecting…');
-            infoElem.innerHTML = '<div class="text-neutral-content">Connecting…</div>';
+            infoElem.innerHTML = '<div class="box-connecting">Connecting…</div>';
         }
         return;
     }
@@ -144,7 +141,7 @@ function renderVmixInfo(box: Element): void {
     if (info === null) {
         const reason = String(vmixInfo.error);
         setBoxStatus(box, 'error', 'Unreachable: ' + reason);
-        infoElem.innerHTML = `<div class="text-error" title="${getHtmlAttributeText(reason)}">Unavailable</div>`;
+        infoElem.innerHTML = `<div class="box-unavailable" title="${getHtmlAttributeText(reason)}">Unavailable</div>`;
         return;
     }
     setBoxStatus(box, 'ok', 'Connected');
@@ -158,10 +155,10 @@ function renderVmixInfo(box: Element): void {
 
 function getVmixInfoHeader(info: VmixInfo): string {
     const preset = info.preset
-        ? `<span class="text-base-content/40">/</span>
-           <span class="min-w-0 truncate text-neutral-content">${getHtmlAttributeText(info.preset)}</span>`
+        ? `<span class="box-slash">/</span>
+           <span class="box-preset">${getHtmlAttributeText(info.preset)}</span>`
         : '';
-    return `${preset}<span class="ml-auto flex shrink-0 items-center gap-1">${getVmixStatusBadges(info)}</span>`;
+    return `${preset}<span class="box-badges">${getVmixStatusBadges(info)}</span>`;
 }
 
 function getVmixStatusBadges(info: VmixInfo): string {
@@ -176,10 +173,10 @@ function getVmixStatusBadges(info: VmixInfo): string {
 
 function getProgramPreviewLine(input: VmixInput, badgeClass: string, inputs: VmixInput[]): string {
     return `
-      <div class="flex min-w-0 items-center gap-2">
+      <div class="box-line">
         <span class="badge ${badgeClass}">${input.number}</span>
-        <span class="inline-flex min-w-0 flex-1 overflow-hidden whitespace-nowrap" title="${getHtmlAttributeText(getInputTitleTip(input, inputs))}">${getResponsiveTitle(input.title)}</span>
-        ${input.duration !== '0' ? `<span class="shrink-0 text-xs text-neutral-content tabular-nums" title="Duration | Remaining">${getShortInputProgress(input)}</span>` : ''}
+        <span class="box-line-title" title="${getHtmlAttributeText(getInputTitleTip(input, inputs))}">${getResponsiveTitle(input.title)}</span>
+        ${input.duration !== '0' ? `<span class="box-line-time" title="Duration | Remaining">${getShortInputProgress(input)}</span>` : ''}
       </div>`;
 }
 

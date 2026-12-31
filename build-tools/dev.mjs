@@ -10,10 +10,6 @@ const { result } = concurrently(
             command: 'tsc -p tsconfig.app.json --watch --preserveWatchOutput',
         },
         {
-            name: 'css',
-            command: 'tailwindcss -i ./public/input.css -o ./public/output.css --watch',
-        },
-        {
             name: 'server',
             command: 'serve public --listen 3000',
         },

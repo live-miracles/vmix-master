@@ -1,12 +1,10 @@
 dist
 public/js
-public/output.css
 build-test
 bundle.js
 bundle.json
 package-lock.json
 .vscode
-output.css
 *.min.css
 *.min.js
 v
