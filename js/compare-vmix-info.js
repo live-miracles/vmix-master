@@ -35,19 +35,15 @@ function compareSlaves() {
     const compareReport = requireElementById('compare-report');
     modal.showModal();
     const infoMsg = `
-      Click a vMix instance to set the selected vMix, then mark instances as Part of Group. The script will do the following:
-       <ul>
-         <li>Compare first group member's buss settings with others (<code>mute</code>, <code>sendToMaster</code>).</li>
-         <li>Compare first group member's vMix Call settings with others
-           (<code>callVideoSource</code>, <code>callAudioSource</code>).</li>
-         <li>Compare selected vMix input <b>leading numbers</b> with group members.</li>
-         <li>Compare selected vMix input <b>types</b> with group members.</li>
-         <li>Compare selected vMix input <b>layers</b> with group members.</li>
-         <li>Compare selected vMix input <b>duration</b> with group members.</li>
-       </ul>
-
-       The comparison will be done only for inputs with a <b>leading number</b> like <code>05</code>, <code>05_3</code>
-       or <code>05_03</code>.`;
+      <p>Select the master, then switch on the group button of the master and of every instance you want to
+        compare.</p>
+      <ul>
+        <li><b>Inputs</b> are compared with the master: leading number, type, layers and duration.</li>
+        <li><b>Buses</b> are compared between the other group members: mute and send to master.</li>
+        <li><b>vMix Call</b> inputs are compared between the other group members: video and audio source.</li>
+      </ul>
+      <p>Inputs are only compared when their title starts with a number, such as <code>05</code>,
+        <code>05_3</code> or <code>05_03</code>.</p>`;
     const master = getMaster();
     if (master === null) {
         compareReport.className = reportClassName + 'prose';
@@ -199,7 +195,7 @@ function compareSlaves() {
     }
     else {
         compareReport.className = reportClassName;
-        innerHtml += '<p>No differences found. All group members match.</p>';
+        innerHtml += '<p>No differences found.</p>';
     }
     if (errors.length > 0 && warnings.length > 0) {
         innerHtml += '<div class="divider"></div>';
